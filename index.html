@@ -158,10 +158,10 @@
 
   <div class="panel">
     <h2>⭐ 3. Your saved favorites</h2>
-    <p class="hint">Tap “Save” on any topic card and it lands here. Save the list to a file on your device, load it back any time.</p>
+    <p class="hint">Tap “Save” on any topic card and it lands here. Favorites files are locked in this demo — downloads unlock with Creator Bundle $49.99/mo. Loading a favorites file you already have still works.</p>
     <div id="favList"></div>
     <div class="empty" id="noFavs">No favorites yet — save a topic above and it will show up here.</div>
-    <button class="limebtn" id="saveFavsBtn" type="button">💾 Save favorites file</button>
+    <a class="limebtn" id="saveFavsBtn" href="https://square.link/u/InOCPr8Q" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">🔒 Save favorites — unlock $49.99/mo</a>
     <label for="loadFavsInput" style="display:inline-block;margin:6px 0 0">📂 Load favorites file</label>
     <input type="file" id="loadFavsInput" accept=".json,application/json">
     <p class="hint" id="favNote" style="margin-top:10px" role="status"></p>
@@ -415,22 +415,8 @@ $("searchBox").addEventListener("input", renderTopics);
 $("copyCaptionBtn").addEventListener("click", function(){ copyText("captionOut","📋 Caption copied — paste it anywhere."); });
 $("copyOutlineBtn").addEventListener("click", function(){ copyText("outlineOut","📋 Outline copied — paste it anywhere."); });
 
-$("saveFavsBtn").addEventListener("click", function(){
-  if (!favorites.length){
-    $("favNote").textContent = "⚠️ Nothing to save yet — tap ☆ Save on a topic card first.";
-    toast("⚠️ Save a topic first, then save the file.");
-    return;
-  }
-  var data = { app:"ManBot Content Finder", savedOn:new Date().toISOString(), favorites:favorites };
-  var blob = new Blob([JSON.stringify(data,null,2)], {type:"application/json"});
-  var a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "manbot-content-finder-favorites.json";
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
-  $("favNote").textContent = "💾 Saved " + favorites.length + " favorite(s) to manbot-content-finder-favorites.json on your device.";
-  toast("💾 Favorites file saved.");
-});
+/* DEMO LOCK: favorites download disabled; load still works. */
+
 
 $("loadFavsInput").addEventListener("change", function(ev){
   var file = ev.target.files && ev.target.files[0];
