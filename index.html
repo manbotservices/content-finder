@@ -370,14 +370,19 @@ function matches(t, q){
 function cardHtml(t, rank){
   var isFav = favorites.indexOf(t.id) !== -1;
   var angles = t.angles.map(function(a){ return "<li>" + esc(a) + "</li>"; }).join("");
+  var sources = (t.sources || []).filter(function(s){ return s && s.url; }).map(function(s){
+    return '<div class="src">📰 Source: <a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name || s.url) + "</a></div>";
+  }).join("");
   return '<div class="topic">'
     + (rank ? '<span class="rank">#' + rank + '</span>' : '')
     + '<span class="tag cat">' + esc(t.category) + '</span> '
     + '<span class="tag ' + t.heat.toLowerCase() + '">' + esc(t.heat) + "</span>"
     + "<h3>" + esc(t.title) + "</h3>"
+    + (t.views ? '<p class="views">👁 ' + esc(t.views) + "</p>" : "")
     + "<p>" + esc(t.summary) + "</p>"
     + "<p><strong>Why it's blowing up:</strong> " + esc(t.why) + "</p>"
     + "<p><strong>Post angles:</strong></p><ul>" + angles + "</ul>"
+    + sources
     + '<div class="heatbar"><div class="heatfill" style="width:' + t.heatScore + '%"></div></div>'
     + '<div class="heatlabel">Heat ' + t.heatScore + "/100 · " + esc(t.heat) + "</div>"
     + '<button type="button" class="purplebtn" data-make="' + t.id + '">✍️ Make it mine</button>'
