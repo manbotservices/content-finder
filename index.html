@@ -58,7 +58,7 @@
   .heatbar{height:10px;border-radius:999px;background:#2a2a2e;margin-top:10px;overflow:hidden}
   .heatfill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--baby),var(--lime),var(--gold),#f472b6)}
   .heatlabel{color:var(--muted);font-size:.8rem;font-weight:700;margin-top:4px}
-  .empty{color:var(--muted);text-align:center;padding:26px 10px;border:1px dashed #4a4a52;border-radius:12px}
+  .rank{display:inline-block;background:linear-gradient(180deg,#f472b6,#be185d);color:#fff;font-weight:900;border-radius:999px;padding:3px 12px;margin-right:6px}.src{margin-top:8px;font-size:.88rem}.src a{color:var(--baby);text-decoration:underline}.views{color:var(--lime);font-weight:800}.stale{background:rgba(232,255,71,.12);border:1px solid var(--gold);border-radius:10px;padding:10px 12px;color:#fff;margin:10px 0}.empty{color:var(--muted);text-align:center;padding:26px 10px;border:1px dashed #4a4a52;border-radius:12px}
   .favrow{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #44444c;border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#1e1e21}
   .favrow .who{font-weight:800;color:#fff}
   .favrow .what{color:var(--muted);font-size:.88rem}
@@ -111,10 +111,10 @@
       <p>A daily library of hot-button issues for creators. Find what people are arguing about, sharing, and searching right now — then post about it while it is still hot, in your own words.</p>
       <span class="price-tag">$14.99/mo · BOGO mix-and-match · in All Access $199/mo</span>
       <div class="authbox">
-        <p><strong>🔎 Demo shows sample topics.</strong> The cards below are examples so you can try the search, the filters, and Make it mine.</p>
+        <p><strong>🔥 Daily Top 10 library.</strong> Yesterday's most popular news + social topics, ranked by reported views/engagement where available, with source links on every card.</p>
         <p style="margin-top:6px">The real version <strong>updates daily</strong> with fresh topics, heat readings, and post angles — the research and the timing, done for you every morning.</p>
       </div>
-      <span class="simlabel">DEMO — sample topics, real version updates daily</span>
+      <span class="simlabel">DEMO — daily library, downloads locked</span>
     </div>
     <img class="banner-avatar" src="manbot-avatar.webp" alt="ManBot avatar">
   </div>
@@ -130,6 +130,13 @@
   </div>
 
   
+  <div class="panel" id="top10Panel">
+    <h2>🔥 Top 10 — yesterday's most popular</h2>
+    <p class="hint" id="top10Note"></p>
+    <div id="staleWarn"></div>
+    <div id="top10List"></div>
+  </div>
+
   <div class="panel">
     <h2>🔎 1. Search today's hot-button library</h2>
     <p class="hint" id="todayLine">Today's library</p>
@@ -203,70 +210,118 @@
 
 <script>
 "use strict";
-// Sample topics for the demo. The real version updates daily.
-// dayOffset: 0 = today, -1 = yesterday, -2 = two days ago (real calendar dates).
-var TOPICS = [
-  {id:"t1", dayOffset:-2, category:"Money", heat:"Cooling", heatScore:38,
-   title:"Grocery prices: the receipt everyone is posting",
-   summary:"Shoppers are posting side-by-side receipts from two years ago vs today, and the totals are hard to believe.",
-   why:"It hits every household budget, so people share it to vent — and tag friends to compare stores.",
-   angles:["Film your own receipt and read the worst three prices out loud","Ask followers: what is the one item you stopped buying?","Compare two local stores on the same five basics"]},
-  {id:"t2", dayOffset:-2, category:"Sports", heat:"Cooling", heatScore:44,
-   title:"The trade rumor that split the fanbase",
-   summary:"A rumored star-player trade has fans arguing whether the team is rebuilding or giving up.",
-   why:"Trade talk is catnip — every fan thinks they know better than the front office.",
-   angles:["Give your verdict in 30 seconds, then ask fans to vote","Break down what the team gains and loses, plain and simple","React to the funniest fan takes in your comments"]},
-  {id:"t3", dayOffset:-1, category:"Politics", heat:"Peak", heatScore:92,
-   title:"New rule everybody has an opinion on",
-   summary:"A newly announced policy change is dominating comment sections, with strong feelings on both sides.",
-   why:"It touches daily life, so nobody feels neutral — and neutral does not get shared.",
-   angles:["Explain what actually changes, in plain English, no spin","Ask: does this help your family or hurt it?","Share how it affects small towns vs big cities"]},
-  {id:"t4", dayOffset:-1, category:"Viral", heat:"Peak", heatScore:88,
-   title:"The 12-second clip nobody can stop replaying",
-   summary:"A short, funny, unbelievable moment is being dueted and remixed across every platform.",
-   why:"It is short, surprising, and easy to copy — the three ingredients of a viral wave.",
-   angles:["Film your own version with a local twist","React to it live and freeze on the exact second it turns","Ask followers to caption it — best caption gets pinned"]},
-  {id:"t5", dayOffset:-1, category:"Texas/Local", heat:"Rising", heatScore:64,
-   title:"Small-town festival drawing big-city crowds",
-   summary:"A West Texas town event is pulling visitors from hours away, and locals have mixed feelings.",
-   why:"Pride and frustration in the same story — locals love the money, hate the traffic.",
-   angles:["Walk the main street and show what changed","Interview one local business owner on camera","Ask: good for the town, or too much too fast?"]},
-  {id:"t6", dayOffset:-1, category:"Culture", heat:"Rising", heatScore:59,
-   title:"90s nostalgia wave hits a new generation",
-   summary:"Kids are discovering 90s music, fashion, and TV — and their parents cannot stop smiling about it.",
-   why:"Nostalgia is shared across generations, so both age groups comment on the same post.",
-   angles:["Show three things from your 90s that kids would not survive","Play the opening notes and ask who remembers","Duet a younger creator discovering your favorite song"]},
-  {id:"t7", dayOffset:0, category:"Politics", heat:"Rising", heatScore:71,
-   title:"School board decision parents are fired up about",
-   summary:"A local school decision has parents packing meetings and posting strong opinions online.",
-   why:"Nothing mobilizes people like their kids — attendance and shares spike fast.",
-   angles:["Summarize the decision in 60 seconds, facts first","Ask parents in your area where they stand","Show up, film the room, let people speak for themselves"]},
-  {id:"t8", dayOffset:0, category:"Culture", heat:"Peak", heatScore:90,
-   title:"Celebrity apology video breaks the internet",
-   summary:"A famous face posted a tearful apology, and the internet is split on whether it is sincere.",
-   why:"Everyone loves judging sincerity — the comments become the real show.",
-   angles:["Watch it with your audience and call out the tells","Ask: real apology or PR? Vote in the comments","Compare it to a classic apology everybody remembers"]},
-  {id:"t9", dayOffset:0, category:"Sports", heat:"Rising", heatScore:68,
-   title:"Underdog team one win from a miracle",
-   summary:"A team nobody picked is one game away from a championship run people will talk about for years.",
-   why:"Underdog stories pull in people who do not even follow the sport.",
-   angles:["Tell the story of how they got here in 90 seconds","Ask locals where they are watching the big game","Post your prediction now, own it either way tomorrow"]},
-  {id:"t10", dayOffset:0, category:"Viral", heat:"Rising", heatScore:76,
-   title:"Pet does something human, internet loses it",
-   summary:"A dog (or cat) caught on camera doing something eerily human is racking up millions of views.",
-   why:"Animals plus surprise equals shares — and brands cannot buy this kind of reach.",
-   angles:["Film your pet's most human moment","Narrate the clip like a nature documentary","Ask followers to post their pet's weirdest habit"]},
-  {id:"t11", dayOffset:0, category:"Texas/Local", heat:"Peak", heatScore:85,
-   title:"Highway project, water, and who pays",
-   summary:"A big local infrastructure debate has residents asking who benefits and who gets the bill.",
-   why:"It is local, it is money, and it affects daily drives — comments write themselves.",
-   angles:["Drive the route and show the problem firsthand","Break the cost down per household, plain numbers","Ask: fix it now or leave it alone?"]},
-  {id:"t12", dayOffset:0, category:"Money", heat:"Rising", heatScore:73,
-   title:"Rent vs buy math flips again",
-   summary:"New numbers say renting beats buying in more cities — or the opposite, depending who you ask.",
-   why:"Housing is the biggest bill most people pay, so every take gets argued.",
-   angles:["Run the math on a real local house vs a real local rental","Ask followers what they pay and where","Share the mistake first-time buyers keep making"]}
-];
+
+/* ============================================================
+   DAILY_DATA — daily job updates THIS object only.
+   date = the day the topics were popular (previous day).
+   Ranked by reported views/engagement where available;
+   never invent view counts. Sources are exact URLs.
+   ============================================================ */
+var DAILY_DATA = {
+  date: "2026-12-13",
+  label: "Sunday, December 13, 2026",
+  rankingNote: "Ranked by reported views/engagement where available (Virlo TikTok/Instagram scan, Dec 13) plus news coverage signals.",
+  top10: ["d1","d2","d3","d4","d5","d6","d7","d8","d9","d10"],
+  topics: [
+  {id:"d1",category:"Sports",heat:"Peak",heatScore:98,views:"424K views/hr (Virlo, Dec 13)",
+   title:"Diego Lopes shocks UFC 335",
+   summary:"Diego Lopes' UFC 335 moment was the most-watched trending topic on TikTok/Instagram on Dec 13.",
+   why:"Fight-night shock clips travel fast — one finish, millions of replays and arguments.",
+   angles:["React to the finish and ask: upset of the year?","Break down the moment it turned, frame by frame","Ask fans who should be next for Lopes"],
+   sources:[{name:"Virlo — What was trending Dec 13, 2026",url:"https://virlo.ai/trending/2026-12-13"}]},
+  {id:"d2",category:"Culture",heat:"Peak",heatScore:94,views:"355K views/hr · top videos 4.7M (Virlo)",
+   title:"Harry Potter HBO series drops two-episode premiere event",
+   summary:"The new Harry Potter series on HBO premiered with a two-episode event and dominated pop-culture feeds.",
+   why:"A beloved franchise plus a new cast equals instant debate from two generations of fans.",
+   angles:["Give your honest first-episode verdict, no spoilers","Ask: does the new cast live up to the originals?","Rank the moments that gave you chills"],
+   sources:[{name:"Virlo — What was trending Dec 13, 2026",url:"https://virlo.ai/trending/2026-12-13"}]},
+  {id:"d3",category:"Viral",heat:"Peak",heatScore:90,views:"287K views/hr (Virlo)",
+   title:"Real-life 'Up' house helium balloon flight",
+   summary:"A real house lifted by helium balloons, straight out of Pixar's Up, went viral across platforms.",
+   why:"Pure visual wonder — people share it before they even finish watching.",
+   angles:["Film your reaction and ask where you'd fly it","Ask followers: dream destination if your house could fly?","Make your own mini version with a model house"],
+   sources:[{name:"Virlo — What was trending Dec 13, 2026",url:"https://virlo.ai/trending/2026-12-13"}]},
+  {id:"d4",category:"Viral",heat:"Peak",heatScore:88,views:"250K views/hr (Virlo)",
+   title:"Punch the baby macaque dies — viral monkey story continues",
+   summary:"Punch, the baby Japanese macaque who went viral hugging a stuffed orangutan, died Dec 11; tributes flooded feeds Dec 13.",
+   why:"The internet fell in love with him in February — grief posts get shared with heart, not hype.",
+   angles:["Share a respectful tribute with his story in 60 seconds","Ask followers for the animal video that got them through a hard year","Talk about why animal stories hit harder than news"],
+   sources:[{name:"Virlo — What was trending Dec 13, 2026",url:"https://virlo.ai/trending/2026-12-13"},{name:"TrendRundown — trending Dec 13",url:"https://trendrundown.com/trends"}]},
+  {id:"d5",category:"Viral",heat:"Rising",heatScore:84,views:"220K views/hr (Virlo)",
+   title:"Kai Cenat MCU crossovers + Avengers/Doombreak meme momentum",
+   summary:"Kai Cenat MCU crossover content and Avengers meme momentum kept climbing on Dec 13.",
+   why:"Streamer fandom plus Marvel fandom is a meme engine that never cools.",
+   angles:["Make your own crossover casting pick and defend it","React to the funniest Doombreak memes","Ask: which streamer belongs in the MCU?"],
+   sources:[{name:"Virlo — What was trending Dec 13, 2026",url:"https://virlo.ai/trending/2026-12-13"}]},
+  {id:"d6",category:"Culture",heat:"Rising",heatScore:78,views:"163K views/hr (Virlo)",
+   title:"The Simpsons back behind the wheel in 2026 game",
+   summary:"Simpsons Hit & Run remaster buzz put Springfield back in gaming feeds.",
+   why:"Nostalgia gaming is undefeated — millennials and Gen Z meet in the comments.",
+   angles:["Show your favorite Hit & Run memory","Ask: best licensed game ever made?","Compare 2003 graphics vs the remaster"],
+   sources:[{name:"Virlo — What was trending Dec 13, 2026",url:"https://virlo.ai/trending/2026-12-13"}]},
+  {id:"d7",category:"Sports",heat:"Peak",heatScore:92,views:"Sunday NFL Week 14 (Dec 13)",
+   title:"NFL Week 14 chaos: Bills 40–37 Packers, Bengals stun Chiefs 30–20",
+   summary:"Buffalo edged Green Bay 40-37 on Sunday night, Cincinnati forced 3 Mahomes turnovers to beat Kansas City 30-20, Carolina scored 52, and San Francisco clinched the NFC West.",
+   why:"Playoff races flipped in one Sunday — every fanbase has a take today.",
+   angles:["Give your Week 14 winners/losers in 60 seconds","Ask: are the Chiefs in real trouble?","Pick your Super Bowl favorite after Sunday"],
+   sources:[{name:"WTBX — NFL roundup Dec 13",url:"https://wtbx.com/2026/12/13/nfl-roundup-bengals-force-3-mahomes-turnovers-knock-off-chiefs/"},{name:"Pro Football News Hub — Seven From Sunday",url:"https://profootballnewshub.com/nfl/news/nfl-press-seven-from-sunday-week-14"}]},
+  {id:"d8",category:"Politics",heat:"Rising",heatScore:82,views:"G20 opens Dec 14–15 in Miami",
+   title:"G20 in Miami: Trump hosts Xi, shutdown averted through March 19",
+   summary:"World leaders landed in Miami for the G20 at Doral Dec 14-15, with Xi Jinping attending, after Trump signed a stopgap bill keeping government open through March 19.",
+   why:"Trade, AI, energy and a Trump-Xi meeting — markets and politics watchers are locked in.",
+   angles:["Explain in plain English what the G20 could change for prices","Ask followers: deal or drama in Miami?","Track one promise from the summit and grade it later"],
+   sources:[{name:"Journal of Occurrences — World Brief Dec 13",url:"https://www.journalofoccurrences.com/world-brief-evening-december-13-2026/"},{name:"Winradar — World Dispatch",url:"https://winradradio.substack.com/p/world-dispatch-the-stopgap-signed"}]},
+  {id:"d9",category:"Texas/Local",heat:"Rising",heatScore:76,views:"Texas top stories Dec 13",
+   title:"Texas takes delivery of nearly $500M in gold; Pecos wastewater fight opens",
+   summary:"Texas took delivery of 334 gold bars (~133,000 troy ounces) bought with Rainy Day Fund assets, while TCEQ opened comment on draft permits to release treated oilfield wastewater into the Pecos River watershed.",
+   why:"Gold bars and West Texas water — two stories Texans will argue about at every table.",
+   angles:["Ask: smart hedge or stunt — Texas gold edition","Explain the Pecos permits in plain English for locals","Ask West Texans where they stand on produced water"],
+   sources:[{name:"Hood County Express — News Around Texas Dec 13",url:"https://hoodcountyexpress.com/news/news-around-texas-december-13-2026"}]},
+  {id:"d10",category:"Money",heat:"Rising",heatScore:80,views:"AI stocks steady after selloff",
+   title:"AI stock shakeout: Nvidia down, Micron jumps, futures steady",
+   summary:"AI shares steadied after a rough week — Nvidia fell over 8% on the week while Micron jumped 6.6% Friday, with Oracle and Micron earnings ahead.",
+   why:"Everyone with a 401(k) or a trading app felt this week — money fear travels fast.",
+   angles:["Explain the AI split in 60 seconds, no jargon","Ask followers: buying the dip or staying out?","Show what a red week does to a small account"],
+   sources:[{name:"AInvest — The AI Boom Didn't Break",url:"https://www.ainvest.com/news/the-ai-boom-did-not-break-its-financing-did-2612/"},{name:"MarketBeat — Large cap stocks Dec 13",url:"https://www.marketbeat.com/instant-alerts/list-large-cap-stocks-to-follow-today-december-13th-2026-12-13/"}]},
+  {id:"d11",category:"Politics",heat:"Rising",heatScore:74,views:"144K views/hr (Virlo)",
+   title:"Belgrade explosives plant blasts — toll rises to 14",
+   summary:"Explosions at the Prva Iskra explosives factory near Belgrade killed 14 and injured over 1,700, with thousands still out of their homes.",
+   why:"Shocking footage plus a rising toll keeps it in global feeds.",
+   angles:["Share verified facts only, link sources, no speculation","Talk about industrial safety near neighborhoods","Ask what questions officials must answer"],
+   sources:[{name:"Virlo — What was trending Dec 13, 2026",url:"https://virlo.ai/trending/2026-12-13"},{name:"Journal of Occurrences — World Brief Dec 13",url:"https://www.journalofoccurrences.com/world-brief-evening-december-13-2026/"}]},
+  {id:"d12",category:"Culture",heat:"Rising",heatScore:72,views:"128K views/hr (Virlo)",
+   title:"The Weeknd & Justice at The Game Awards + GTA VI score buzz",
+   summary:"The Weeknd and Justice performed live at The Game Awards while GTA VI score talk spread.",
+   why:"Music plus gaming fandoms collide — clips get reposted everywhere.",
+   angles:["Rank the Game Awards performances","Ask: GTA VI hype — still real or worn out?","Make a beat inspired by the performance in Music Studio"],
+   sources:[{name:"Virlo — What was trending Dec 13, 2026",url:"https://virlo.ai/trending/2026-12-13"}]},
+  {id:"d13",category:"Texas/Local",heat:"Rising",heatScore:70,views:"Texas top 5, Dec 13",
+   title:"TikTok appeals Texas age-rating order; unemployment site disrupted",
+   summary:"TikTok appealed a Texas judge's order barring 13+/Teen app-store ratings for Texas users, while Texas Workforce Commission online unemployment services were disrupted after a cyber incident.",
+   why:"App ratings and benefits access hit Texas families directly.",
+   angles:["Ask Texas parents: who should rate the apps?","Explain what to do if unemployment site is down","Poll followers on phone rules for teens"],
+   sources:[{name:"Hood County Express — News Around Texas Dec 13",url:"https://hoodcountyexpress.com/news/news-around-texas-december-13-2026"}]},
+  {id:"d14",category:"Money",heat:"Rising",heatScore:68,views:"Dow Jones headlines Dec 13",
+   title:"Netflix pays $3.5B+ for World Cup rights; Eli Lilly GLP-1 pill approved",
+   summary:"Netflix is reportedly paying at least $3.5 billion for US men's World Cup broadcast rights, and Eli Lilly's GLP-1 pill won approval for type 2 diabetes.",
+   why:"Sports money and weight-loss medicine — two of the biggest money stories in America.",
+   angles:["Ask: would you pay Netflix for the World Cup?","Explain what a GLP-1 pill changes, carefully and sourced","Compare streaming sports costs for a family"],
+   sources:[{name:"Morningstar/Dow Jones — Top headlines Dec 13",url:"https://www.morningstar.com/news/dow-jones/202612131069/dow-jones-top-company-headlines-at-9-pm-et-astrazeneca-nears-rhythm-deal-that-could-top-105-billion-bp"}]},
+  {id:"d15",category:"Sports",heat:"Rising",heatScore:66,views:"Week 14 final scores",
+   title:"Panthers hang 52 on Saints; 49ers clinch NFC West",
+   summary:"Carolina tied its franchise scoring record in a 52-35 win over New Orleans, and San Francisco beat the Rams 27-12 to clinch the NFC West and the first playoff spot.",
+   why:"Record scoring and the first playoff clinch give fans receipts to post.",
+   angles:["Ask: Panthers for real or Saints collapse?","Grade every NFC contender after Sunday","Make a meme of the 52-point scoreboard"],
+   sources:[{name:"Pro Football News Hub — Seven From Sunday",url:"https://profootballnewshub.com/nfl/news/nfl-press-seven-from-sunday-week-14"}]},
+  {id:"d16",category:"Politics",heat:"Cooling",heatScore:58,views:"World brief Dec 13",
+   title:"China earthquake kills at least 39 in Gansu; Hormuz tanker claims disputed",
+   summary:"A magnitude 5.8 quake in Gansu killed at least 39, while Iran's claim of five tankers hitting mines in the Strait of Hormuz was denied by US Central Command.",
+   why:"Disaster plus disputed war claims — verify before sharing is the story.",
+   angles:["Teach followers how you verify breaking claims","Share only sourced updates with links","Ask what info people trust in a crisis"],
+   sources:[{name:"Journal of Occurrences — World Brief Dec 13",url:"https://www.journalofoccurrences.com/world-brief-evening-december-13-2026/"}]}
+  ]
+};
+var TOPICS = DAILY_DATA.topics.map(function(t){ t.dayOffset=-1; return t; });
 var CATEGORIES = ["All","Politics","Culture","Sports","Viral","Texas/Local","Money"];
 var activeCategory = "All";
 var favorites = []; // topic ids
@@ -312,10 +367,11 @@ function matches(t, q){
   return q.split(/\s+/).every(function(word){ return hay.indexOf(word) !== -1; });
 }
 
-function cardHtml(t){
+function cardHtml(t, rank){
   var isFav = favorites.indexOf(t.id) !== -1;
   var angles = t.angles.map(function(a){ return "<li>" + esc(a) + "</li>"; }).join("");
   return '<div class="topic">'
+    + (rank ? '<span class="rank">#' + rank + '</span>' : '')
     + '<span class="tag cat">' + esc(t.category) + '</span> '
     + '<span class="tag ' + t.heat.toLowerCase() + '">' + esc(t.heat) + "</span>"
     + "<h3>" + esc(t.title) + "</h3>"
@@ -329,30 +385,39 @@ function cardHtml(t){
     + "</div>";
 }
 
+function bindCards(scope){
+  scope.querySelectorAll("[data-make]").forEach(function(b){ b.addEventListener("click", function(){ makeMine(b.getAttribute("data-make")); }); });
+  scope.querySelectorAll("[data-fav]").forEach(function(b){ b.addEventListener("click", function(){ toggleFav(b.getAttribute("data-fav")); }); });
+}
+function renderTop10(){
+  $("top10Note").textContent = "📅 " + DAILY_DATA.label + " — " + DAILY_DATA.rankingNote + " Source links on every card so you can grab the pertinent info.";
+  var y=new Date(); y.setDate(y.getDate()-1);
+  var yStr=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");
+  var t=new Date(); var tStr=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
+  $("staleWarn").innerHTML = (DAILY_DATA.date!==yStr && DAILY_DATA.date!==tStr)
+    ? '<div class="stale">⚠️ Library updating — showing ' + esc(DAILY_DATA.label) + '.</div>' : "";
+  var html='<div class="cards">';
+  DAILY_DATA.top10.forEach(function(id,i){ var tp=topicById(id); if(tp) html+=cardHtml(tp,i+1); });
+  html+="</div>";
+  $("top10List").innerHTML=html;
+  bindCards($("top10List"));
+}
 function renderTopics(){
   var q = $("searchBox").value.trim().toLowerCase();
   var shown = TOPICS.filter(function(t){ return matches(t, q); });
-  // Chronological, oldest first, grouped by real calendar date.
-  var offsets = [-2,-1,0];
-  var html = "";
-  offsets.forEach(function(off){
-    var group = shown.filter(function(t){ return t.dayOffset === off; });
-    if (!group.length) return;
-    var label = off === 0 ? "Today — " : (off === -1 ? "Yesterday — " : "");
-    html += '<div class="datehead">📅 ' + label + esc(fmtDate(dateFor(off))) + "</div>";
-    html += '<div class="cards">' + group.map(cardHtml).join("") + "</div>";
-  });
+  shown.sort(function(a,b){ return b.heatScore-a.heatScore; });
+  var heading = activeCategory==="All" ? "🏆 Top topics across all categories — " + DAILY_DATA.label
+    : "🏆 Top " + Math.min(10,shown.length) + " in " + activeCategory + " — " + DAILY_DATA.label;
+  var html = '<div class="datehead">' + esc(heading) + "</div>";
+  if(activeCategory!=="All" && shown.length<10 && !q)
+    html += '<p class="hint">Showing ' + shown.length + " sourced " + esc(activeCategory) + " topics in today's library — the daily library fills toward a full Top 10 per category.</p>";
+  html += '<div class="cards">' + shown.slice(0, activeCategory==="All"&&!q?10:shown.length).map(function(t,i){return cardHtml(t,i+1);}).join("") + "</div>";
   $("topicList").innerHTML = html;
   $("noResults").style.display = shown.length ? "none" : "block";
-  $("resultNote").textContent = shown.length + " of " + TOPICS.length + " sample topics showing"
+  $("resultNote").textContent = shown.length + " sourced topics in the " + DAILY_DATA.label + " library"
     + (activeCategory !== "All" ? " in " + activeCategory : "")
-    + (q ? ' matching "' + q + '"' : "") + ".";
-  $("topicList").querySelectorAll("[data-make]").forEach(function(b){
-    b.addEventListener("click", function(){ makeMine(b.getAttribute("data-make")); });
-  });
-  $("topicList").querySelectorAll("[data-fav]").forEach(function(b){
-    b.addEventListener("click", function(){ toggleFav(b.getAttribute("data-fav")); });
-  });
+    + (q ? ' matching "' + q + '"' : "") + ". Ranked by reported views/engagement where available.";
+  bindCards($("topicList"));
 }
 
 function makeMine(id){
@@ -382,7 +447,7 @@ function toggleFav(id){
   var i = favorites.indexOf(id);
   if (i === -1){ favorites.push(id); toast("⭐ Saved to favorites."); }
   else { favorites.splice(i,1); toast("Removed from favorites."); }
-  renderTopics(); renderFavs();
+  renderTop10(); renderTopics(); renderFavs();
 }
 
 function renderFavs(){
@@ -442,8 +507,9 @@ $("loadFavsInput").addEventListener("change", function(ev){
   reader.readAsText(file);
 });
 
-$("todayLine").textContent = "Today is " + fmtDate(new Date()) + ". Sample topics below, oldest first — the real library refreshes every morning.";
+$("todayLine").textContent = "Today is " + fmtDate(new Date()) + ". Daily library: " + DAILY_DATA.label + " — search, filter by category for its Top 10, and open source links for the full info.";
 renderChips();
+renderTop10();
 renderTopics();
 renderFavs();
 </script>
