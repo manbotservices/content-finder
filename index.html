@@ -81,9 +81,11 @@
 
 
 /* Category tabs + collapsible cards */
-.tabbar{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:12px 2px;background:linear-gradient(180deg,#141416,#1a1a1e);border-bottom:2px solid var(--purple);scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.tabbar::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;background:#1e1e21;color:#e8e8ee;border:2px solid #4a4a52;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer;font-size:.95rem;white-space:nowrap}
+.tabbar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(12,1fr);gap:6px;padding:10px 0;background:linear-gradient(180deg,#141416,#1a1a1e);border-bottom:2px solid var(--purple)}
+.tab{grid-column:span 3;min-width:0;background:#1e1e21;color:#e8e8ee;border:2px solid #4a4a52;border-radius:999px;padding:9px 2px;font-weight:800;cursor:pointer;font-size:.78rem;letter-spacing:-.02em;white-space:nowrap;text-align:center}
+.tab:nth-child(-n+3){grid-column:span 4}
+@media(max-width:560px){.wrap{padding:0 12px}.panel{padding:16px 12px}}
+@media(min-width:760px){.tabbar{display:flex}.tab,.tab:nth-child(-n+3){flex:1 1 0;font-size:.95rem;padding:10px 6px}}
 .tab.on{border-color:var(--lime);color:#0d0d10;background:linear-gradient(180deg,#d9f99d,var(--lime));box-shadow:0 0 14px rgba(163,230,53,.45)}
 .topic details summary{cursor:pointer;list-style:none}
 .topic details summary::-webkit-details-marker{display:none}
@@ -149,12 +151,9 @@
     <p class="hint" id="top10Note"></p>
     <p class="hint" id="todayLine"></p>
     <div id="staleWarn"></div>
-    <label for="searchBox">Search this tab</label>
-    <input type="text" id="searchBox" placeholder="Try: prices, football, Texas, viral…">
     <div class="tabbar" id="tabBar" role="tablist" aria-label="Content Finder categories"></div>
     <p class="hint" id="resultNote" style="margin-top:14px" role="status"></p>
     <div id="tabPanel" role="tabpanel"></div>
-    <div class="empty" id="noResults" style="display:none">No topics match that search in this tab. Try a shorter word, or clear the search.</div>
   </div>
 
   <div class="panel" id="makeMinePanel" style="display:none">
@@ -637,12 +636,6 @@ function renderTabs(){
   });
 }
 
-function matches(t, q){
-  if (!q) return true;
-  var hay = (t.title + " " + t.summary + " " + t.why + " " + t.category + " " + t.angles.join(" ")).toLowerCase();
-  return q.split(/\s+/).every(function(word){ return hay.indexOf(word) !== -1; });
-}
-
 function cardHtml(t, rank){
   var isFav = favorites.indexOf(t.id) !== -1;
   var angles = t.angles.map(function(a){ return "<li>" + esc(a) + "</li>"; }).join("");
@@ -688,9 +681,8 @@ function renderTab(){
   var t=new Date(); var tStr=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
   $("staleWarn").innerHTML = (DAILY_DATA.date!==yStr && DAILY_DATA.date!==tStr)
     ? '<div class="stale">⚠️ Library updating — showing ' + esc(DAILY_DATA.label) + '.</div>' : "";
-  var q = $("searchBox").value.trim().toLowerCase();
   var all = tabTopics();
-  var shown = all.filter(function(tp){ return matches(tp, q); });
+  var shown = all;
   var heading = activeTab==="Yesterday"
     ? "🔥 Yesterday's Top 10 — " + DAILY_DATA.label
     : "🏆 Top " + Math.min(10,all.length) + " in " + displayCat(activeTab) + " — " + DAILY_DATA.label;
@@ -714,9 +706,7 @@ function renderTab(){
   }
   html += '<div class="cards">' + shown.map(function(tp){ return cardHtml(tp, all.indexOf(tp)+1); }).join("") + "</div>";
   $("tabPanel").innerHTML = html;
-  $("noResults").style.display = shown.length ? "none" : "block";
-  $("resultNote").textContent = shown.length + " of " + all.length + " topics in the " + displayCat(activeTab) + " tab"
-    + (q ? ' matching "' + q + '"' : "") + ". Tap a title to expand; sources stay visible.";
+  $("resultNote").textContent = shown.length + " of " + all.length + " topics in the " + displayCat(activeTab) + " tab. Tap a title to expand; sources stay visible.";
   bindCards($("tabPanel"));
   var lb=$("useLocBtn");
   if(lb) lb.addEventListener("click", function(){
@@ -792,7 +782,6 @@ function copyText(id, note){
   } else { document.execCommand("copy"); done(); }
 }
 
-$("searchBox").addEventListener("input", renderTab);
 $("copyCaptionBtn").addEventListener("click", function(){ copyText("captionOut","📋 Caption copied — paste it anywhere."); });
 $("copyOutlineBtn").addEventListener("click", function(){ copyText("outlineOut","📋 Outline copied — paste it anywhere."); });
 
