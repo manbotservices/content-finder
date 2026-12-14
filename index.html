@@ -125,7 +125,7 @@
       <p>A daily library of hot-button issues for creators. Find what people are arguing about, sharing, and searching right now — then post about it while it is still hot, in your own words.</p>
       <span class="price-tag">$14.99/mo · BOGO mix-and-match · in All Access $199/mo</span>
       <div class="authbox">
-        <p><strong>🔥 Daily Top 10 library.</strong> Yesterday's most popular news + social topics, ranked by reported views/engagement where available, with source links on every card.</p>
+        <p><strong>🔥 Daily Top 10 library.</strong> Yesterday's overall Top 10 PLUS each category's own Top 10 — Politics, Culture, Sports, Viral, Local, Money — ranked by reported views/engagement where available, source links on every card.</p>
         <p style="margin-top:6px">The real version <strong>updates daily</strong> with fresh topics, heat readings, and post angles — the research and the timing, done for you every morning.</p>
       </div>
       <span class="simlabel">DEMO — daily library, downloads locked</span>
@@ -190,7 +190,7 @@
 
   <div class="panel faq">
     <h2>Questions</h2>
-    <details><summary>What do I actually get every day?</summary><p>A fresh library of hot-button topics across politics, culture, sports, viral moments, Texas/local news, and money — each with a one-line summary, why it is blowing up, a heat reading (Rising, Peak, or Cooling), and suggested angles to post about it.</p></details>
+    <details><summary>What do I actually get every day?</summary><p>A fresh library of a Top 10 for EACH category — politics, culture, sports, viral, your local area, and money — plus yesterday's overall Top 10 — each with a one-line summary, why it is blowing up, a heat reading (Rising, Peak, or Cooling), and suggested angles to post about it.</p></details>
     <details><summary>Is this other people's content?</summary><p>No. Content Finder sells research and timing, not anybody else's posts or clips. You get the topic and the angle — the words, the video, and the take are yours. That keeps your channel original and out of trouble.</p></details>
     <details><summary>How do I use a topic?</summary><p>Pick your category tab, tap “Make it mine,” and you get a caption starter plus a short video outline. Edit them into your voice, film it in Video Creator, and send it everywhere with Multi-Poster.</p></details>
     <details><summary>What does Rising / Peak / Cooling mean?</summary><p>Rising means the topic is gaining steam — post now and ride it up. Peak means everybody is talking about it today — post fast or the moment passes. Cooling means interest is fading — only post if you have a fresh angle nobody else used.</p></details>
@@ -222,6 +222,8 @@
 /* ============================================================
    DAILY_DATA — daily job updates THIS object only.
    date = the day the topics were popular (previous day).
+   EACH category has its OWN Top 10 (60 topics) + Yesterday overall Top 10 (top10 ids drawn from them).
+   Category key 'Texas/Local' displays as 'Local' (user-location tab; Texas library is default).
    Ranked by reported views/engagement where available;
    never invent view counts. Sources are exact URLs.
    ============================================================ */
@@ -327,10 +329,276 @@ var DAILY_DATA = {
    why:"Disaster plus disputed war claims — verify before sharing is the story.",
    angles:["Teach followers how you verify breaking claims","Share only sourced updates with links","Ask what info people trust in a crisis"],
    sources:[{name:"Journal of Occurrences — World Brief Dec 13",url:"https://www.journalofoccurrences.com/world-brief-evening-december-13-2026/"}]}
+,
+  {id:"p4",category:"Politics",heat:"Rising",heatScore:75,views:"2.6K likes \u00b7 430 comments (Al Jazeera IG, Dec 13)",
+   title:"Final House balance: Democrats 260, Republicans 175",
+   summary:"Republicans won Louisiana's final two House runoffs, closing midterms with Democrats holding a 260-175 House majority, largest since 1990.",
+   why:"Finalizes incoming Congress; investigations and limits on Trump are next.",
+   angles:["Ask what a 260-seat majority should do first", "Explain what Democrats can pass or block", "Poll: legislation, oversight, or impeachment?"],
+   sources:[{"name": "WSJ", "url": "https://www.wsj.com/politics/elections/democrats-finish-with-260-house-seats-after-gop-wins-final-races-in-louisiana-d9535f4c"}, {"name": "Al Jazeera English IG", "url": "https://www.instagram.com/reel/Dg5sCWXit7J/"}]},
+  {id:"p5",category:"Politics",heat:"Rising",heatScore:71,views:"CNN + AP coverage Dec 13",
+   title:"Israel's new Eisenkot government signals diplomatic shift",
+   summary:"Foreign Minister Yair Lapid called Gaza's suffering a 'human tragedy' and promised dramatic foreign-policy changes; PM Eisenkot prepares to meet Trump at Mar-a-Lago.",
+   why:"Post-Netanyahu tone change while strikes continue \u2014 debate over real policy change.",
+   angles:["Compare Lapid language vs previous government", "Ask what Eisenkot should seek from Trump", "Explain the Oct 7 state inquiry"],
+   sources:[{"name": "CNN", "url": "https://www.cnn.com/2026/12/13/middleeast/israel-foreign-minister-gaza-intl?cid=external-feeds_iluminar_meta"}, {"name": "WVLT/AP", "url": "https://www.wvlt.tv/2026/12/13/trump-will-host-new-israeli-pm-eisenkot-upcoming-talks-florida/"}]},
+  {id:"p6",category:"Politics",heat:"Rising",heatScore:67,views:"Dec 13 truce reporting",
+   title:"Ukraine holiday truces and possible record prisoner exchange",
+   summary:"Russia and Ukraine backed short New Year/Orthodox Christmas ceasefires and prepared a possible 3,404-person prisoner exchange; Dec 24-26 pause not agreed.",
+   why:"Largest proposed exchange of the war, yet fighting and core disputes continue.",
+   angles:["Explain what is actually agreed vs not", "Follow families awaiting exchange", "Ask: trust-building or regrouping?"],
+   sources:[{"name": "Worldview Ledger", "url": "https://worldviewledger.com/articles/russia-and-ukraine"}, {"name": "Hindsight Media", "url": "https://hindsight.media/stories/russia-ukraine-holiday-ceasefires-putin-donetsk"}]},
+  {id:"p7",category:"Politics",heat:"Rising",heatScore:63,views:"DNC announcement Dec 13",
+   title:"Philadelphia picked for 2028 Democratic National Convention",
+   summary:"DNC announced Philadelphia hosts the 2028 convention Aug 7-10, 2028 at Xfinity Mobile Arena.",
+   why:"Battleground Pennsylvania centered in next presidential cycle.",
+   angles:["Why Philly beat Atlanta/Chicago/Denver", "What it means for PA voters/business", "Early 2028 nominee speculation"],
+   sources:[{"name": "DNC", "url": "https://democrats.org/dnc-announces-philadelphia-to-host-2028-democratic-national-convention/"}, {"name": "USA TODAY", "url": "https://www.usatoday.com/story/news/politics/2026/12/13/2028-democratic-convention-philadelphia/93221533007/"}]},
+  {id:"p8",category:"Politics",heat:"Cooling",heatScore:56,views:"660 likes (NBC IG, Dec 13)",
+   title:"First post-midterm poll: Trump 36%, 2028 race forming",
+   summary:"NBC Decision Desk Poll: Trump approval 36%, 48% support impeachment, Vance/Rubio tied 32% among Republicans, Harris leads Democrats 22%.",
+   why:"Trump standing + impeachment + first 2028 numbers in one snapshot.",
+   angles:["Vance or Rubio \u2014 who inherits GOP?", "Harris lead: strength or name recognition?", "Should 48% impeachment move Congress?"],
+   sources:[{"name": "NBC News IG", "url": "https://www.instagram.com/reel/Dg5gsK7y-jt/"}, {"name": "Washington Examiner", "url": "https://www.washingtonexaminer.com/news/campaigns/presidential/4832950/jd-vance-marco-rubio-2028-gop-primary-poll/"}]},
+  {id:"p9",category:"Politics",heat:"Cooling",heatScore:52,views:"AP coverage Dec 13",
+   title:"Banks mobilize against bipartisan 10% credit-card rate cap",
+   summary:"Banks intensified lobbying against a possible temporary 10% credit-card cap backed in forms by Trump, Warren, and Hawley.",
+   why:"Unusual left-right alliance hitting household borrowing costs.",
+   angles:["Calculate savings on a typical balance", "Present banks' credit-access warning", "Ask why Trump/Warren/Hawley align"],
+   sources:[{"name": "WVLT/AP", "url": "https://www.wvlt.tv/2026/12/13/banks-rally-block-proposed-credit-card-rate-cap-that-could-save-consumers-money/"}, {"name": "USA TODAY", "url": "https://www.usatoday.com/story/money/personal-finance/2026/12/12/bipartisan-credit-card-interest-rate-cap/93179829007/"}]},
+  {id:"p10",category:"Politics",heat:"Cooling",heatScore:48,views:"130K protesters est. in 40+ cities (organizers)",
+   title:"German protests after AfD wins state premiership",
+   summary:"Tens of thousands protested after AfD's Ulrich Siegmund became premier of Saxony-Anhalt, first far-right state leader since Nazi era.",
+   why:"Tests mainstream 'firewall' against AfD and party-ban debate.",
+   angles:["Explain how Siegmund won without majority", "Ask if protests stop AfD momentum", "What state control means for police/schools"],
+   sources:[{"name": "Deutschland.de/dpa", "url": "https://www.deutschland.de/en/news/tens-of-thousands-protest-against-the-afd"}, {"name": "Wide World News", "url": "https://wideworld.news/germany-rallies-against-afd-premier/"}]},
+  {id:"c4",category:"Culture",heat:"Rising",heatScore:75,views:"Deadline projections Dec 13",
+   title:"'Dunesday': Avengers Doomsday + Dune Part Three pre-sales",
+   summary:"Both open Dec 18; projections put combined opening at $1.07B worldwide, Doomsday 1.25M advance tickets in South Korea.",
+   why:"Franchise-vs-franchise theatrical event with record pre-sales.",
+   angles:["See both or pick a side?", "IMAX screen competition", "Marvel return vs Villeneuve finale"],
+   sources:[{"name": "Screen Rant", "url": "https://screenrant.com/avengers-doomsday-dune-part-3-box-office-international-presales-record/"}, {"name": "ComicBook", "url": "https://comicbook.com/movies/news/doomsday-vs-dune-3s-estimated-opening-weekends-reveal-how-much-more-the-avengers-will-make/"}]},
+  {id:"c5",category:"Culture",heat:"Rising",heatScore:72,views:"Birthday coverage Dec 13",
+   title:"Taylor Swift's 37th birthday",
+   summary:"Swift turned 37 Dec 13, shared childhood throwback thanking fans, photographed at Waverly Inn birthday dinner with celebrity guests.",
+   why:"Same-day milestone, fan message, star guest list.",
+   angles:["Throwback nostalgia post", "Birthday look breakdown", "'13' symbolism angle"],
+   sources:[{"name": "People", "url": "https://people.com/taylor-swift-shares-childhood-photo-of-herself-as-she-celebrates-her-37th-birthday-12377428"}, {"name": "Just Jared", "url": "https://www.justjared.com/2026/12/13/taylor-swift-brings-spring-vibes-to-her-37th-birthday-dinner-in-new-york-city-photos/"}]},
+  {id:"c6",category:"Culture",heat:"Rising",heatScore:70,views:"~270 creators/7 days, top video ~4M (Virlo via TrendRundown)",
+   title:"TikTok 'Panem today, Panem tomorrow' lip-sync",
+   summary:"Hunger Games Capitol-motto lip-sync ranked TikTok's biggest new lip-sync; creators mouth it under fake-loyalty captions about work/school.",
+   why:"Franchise run spills into everyday forced-loyalty meme.",
+   angles:["Fake loyalty at work format", "Deadpan tutorial", "Why villain slogan feels relatable"],
+   sources:[{"name": "TrendRundown", "url": "https://trendrundown.com/x/whats-trending-on-tiktok-right-now"}, {"name": "TrendRundown explainer", "url": "https://trendrundown.com/x/what-is-the-panem-today-panem-tomorrow-trend"}]},
+  {id:"c7",category:"Culture",heat:"Rising",heatScore:68,views:"Box office Dec 11-13",
+   title:"Zero A.D. upsets Hunger Games for No. 1",
+   summary:"Angel Studios' Zero A.D. opened No.1 with est. $14.02M, ahead of Hunger Games Sunrise on the Reaping $13.18M.",
+   why:"Faith-based film ends franchise run; polarized debate.",
+   angles:["Faith cinema box-office power", "Photo-finish chart race", "Christmas counterprogramming"],
+   sources:[{"name": "TheWrap", "url": "https://www.thewrap.com/culture-lifestyle/culture/zero-a-d-gives-angel-its-first-box-office-no-1-with-14-million-opening/"}, {"name": "Screen Daily", "url": "https://www.screendaily.com/news/the-hunger-games-leads-global-box-office-from-hexed-as-cinemas-await-dunesday/5223334.article"}]},
+  {id:"c8",category:"Culture",heat:"Cooling",heatScore:65,views:"Tributes Dec 13",
+   title:"Lee Majors dies at 87; tributes pour in",
+   summary:"Six Million Dollar Man / Fall Guy star died Dec 12 at 87; tributes from Lindsay Wagner, Shatner, Bruce Campbell, Rob Lowe, Guy Fieri.",
+   why:"Defining 70s-80s TV figure; generational nostalgia.",
+   angles:["'We can rebuild him' legacy", "Slow-motion run homage", "Co-star memories roundup"],
+   sources:[{"name": "People", "url": "https://people.com/lee-majors-dead-the-six-million-dollar-man-actor-was-87-7557695"}, {"name": "TheWrap", "url": "https://www.thewrap.com/culture-lifestyle/culture/lee-majors-dead-tributes-bruce-campbell-lindsay-wagner/"}]},
+  {id:"c9",category:"Culture",heat:"Cooling",heatScore:62,views:"207K units \u00b7 134.74M streams (Billboard)",
+   title:"Don Toliver's Nitrous beats Christmas albums to No. 1",
+   summary:"Nitrous debuted No.1 Billboard 200 with 207,000 units, second No.1 of 2026; Christmas albums held five top-10 spots.",
+   why:"New hip-hop vs GTA VI album vs holiday catalog collision.",
+   angles:["Can new music beat Christmas catalog?", "Toliver two-No.1 year", "GTA VI album staying power"],
+   sources:[{"name": "Vesti BG/Billboard summary", "url": "https://vestibg.com/2026/12/14/don-tolivers-nitrous-beats-the-christmas-albums-to-no-1/"}, {"name": "Playback", "url": "https://en.playback.gr/don-toliver-nitrous-billboard-200-number-one/"}]},
+  {id:"c10",category:"Culture",heat:"Cooling",heatScore:58,views:"300K views/hr (Virlo)",
+   title:"Dick Van Dyke turns 101",
+   summary:"Van Dyke celebrated 101st birthday Dec 13; family tributes and Malibu flash-mob tradition.",
+   why:"Rare centenarian milestone, feel-good visual content.",
+   angles:["Malibu flash-mob tradition", "Career photo retrospective", "Longevity lessons post"],
+   sources:[{"name": "People", "url": "https://people.com/dick-van-dyke-celebrates-101st-birthday-with-wife-arlene-silver-leading-heartfelt-tributes-12373337"}, {"name": "Parade", "url": "https://parade.com/celebrities/dick-van-dyke-101st-birthday-annual-tradition"}]},
+  {id:"s4",category:"Sports",heat:"Peak",heatScore:90,views:"NBA roundup Dec 13",
+   title:"Wembanyama 46 as Spurs erase 24-point deficit, beat Clippers in OT",
+   summary:"Wembanyama 46 pts/15 reb/8 ast in 111-106 OT win after trailing by 24.",
+   why:"Biggest individual performance of day plus comeback.",
+   angles:["Is Wemby most unstoppable now?", "MVP debate", "Spurs rebound from Cup final loss"],
+   sources:[{"name": "Flashscore NBA roundup", "url": "https://www.flashscore.co.ke/news/nba-roundup-december-13-2026/MVMTeI9E/"}, {"name": "Reuters NBA roundup", "url": "https://www.reuters.com/sports/nba-roundup-bulls-halt-rockets-seven-game-winning-streak--flm-2026-12-14/"}]},
+  {id:"s5",category:"Sports",heat:"Peak",heatScore:86,views:"NFL Week 14 Dec 13",
+   title:"Buccaneers stun Ravens 33-32 on TD with no time left",
+   summary:"Mayfield 10-yard TD to Otton on fourth down as time expired; 306 yards, 4 TDs; Ravens lost 8th straight.",
+   why:"True walk-off TD and collapsing contender.",
+   angles:["Wildest finish of season?", "How Baltimore keeps losing leads", "Mayfield late-game reputation"],
+   sources:[{"name": "WTBX NFL roundup", "url": "https://wtbx.com/2026/12/13/nfl-roundup-bengals-force-3-mahomes-turnovers-knock-off-chiefs/"}]},
+  {id:"s6",category:"Sports",heat:"Rising",heatScore:82,views:"NFL Week 14 Dec 13",
+   title:"Broncos escape Jets 24-22 on walk-off field goal",
+   summary:"Lutz 39-yard FG as time expired after 3 lead changes in final 2 minutes; Nix 314 yards, Denver 10-3.",
+   why:"Near-upset survived in chaotic finish.",
+   angles:["Broncos contenders or lucky?", "Nix final drive breakdown", "Jets close-game curse"],
+   sources:[{"name": "WTBX", "url": "https://wtbx.com/2026/12/13/nfl-roundup-bengals-force-3-mahomes-turnovers-knock-off-chiefs/"}, {"name": "AAP News", "url": "https://aapnews.aap.com.au/news/49ers-make-post-season-as-bengal-haunts-his-former-side"}]},
+  {id:"s7",category:"Sports",heat:"Rising",heatScore:80,views:"NFL Week 14 Dec 13",
+   title:"Seahawks rout Giants 38-10; Darnold 5 TDs",
+   summary:"Darnold 5 TD passes, 3 to Smith-Njigba (7 catches, 171 yards); Seattle into final NFC wild-card spot.",
+   why:"Blowout + star explosion + playoff implications.",
+   angles:["Smith-Njigba elite receiver now?", "Darnold resurgence", "NFC wild-card fight"],
+   sources:[{"name": "WTBX", "url": "https://wtbx.com/2026/12/13/nfl-roundup-bengals-force-3-mahomes-turnovers-knock-off-chiefs/"}, {"name": "AAP News", "url": "https://aapnews.aap.com.au/news/49ers-make-post-season-as-bengal-haunts-his-former-side"}]},
+  {id:"s8",category:"Sports",heat:"Rising",heatScore:78,views:"NFL Week 14 Dec 13",
+   title:"Colts blank Eagles 27-0 in Philadelphia",
+   summary:"Richardson 3 TD passes first time in career; Eagles shut out first time since 2017, 0-for-8 third down.",
+   why:"Home shutout embarrassment plus career milestone.",
+   angles:["Richardson turned corner?", "How broken is Eagles offense?", "Taylor 107 rushing yards"],
+   sources:[{"name": "WTBX", "url": "https://wtbx.com/2026/12/13/nfl-roundup-bengals-force-3-mahomes-turnovers-knock-off-chiefs/"}]},
+  {id:"s9",category:"Sports",heat:"Rising",heatScore:76,views:"NBA roundup Dec 13",
+   title:"Tatum 36 as Celtics win sixth straight",
+   summary:"Tatum 20 of 36 in third quarter, Boston 115-105 over Brooklyn, two days after NBA Cup win.",
+   why:"No post-tournament letdown; takeover quarter.",
+   angles:["Tatum best basketball of career?", "Celtics East team to beat?", "Championship momentum"],
+   sources:[{"name": "Flashscore", "url": "https://www.flashscore.co.ke/news/nba-roundup-december-13-2026/MVMTeI9E/"}, {"name": "Reuters", "url": "https://www.reuters.com/sports/nba-roundup-bulls-halt-rockets-seven-game-winning-streak--flm-2026-12-14/"}]},
+  {id:"s10",category:"Sports",heat:"Rising",heatScore:74,views:"NFL Week 14 Dec 13",
+   title:"Commanders beat Texans 22-19 in overtime",
+   summary:"Stevens 35-yard FG in OT set up by Daniels 29-yard scramble; Houston record-tying 7th late collapse loss.",
+   why:"Dramatic finish, Houston late-collapse pattern is story.",
+   angles:["Texans cursed in close games?", "Daniels late-game playmaker", "Coaching or execution?"],
+   sources:[{"name": "WTBX", "url": "https://wtbx.com/2026/12/13/nfl-roundup-bengals-force-3-mahomes-turnovers-knock-off-chiefs/"}]},
+  {id:"v4",category:"Viral",heat:"Rising",heatScore:82,views:"126K views/hr (Virlo)",
+   title:"Fury vs Joshua 'Doomsday' hype surge",
+   summary:"Fury-Joshua Doomsday hype surged across Global/UK feeds Dec 13 at 126K views/hr.",
+   why:"Heavyweight superfight talk always splits fight fans.",
+   angles:["Pick your winner and defend it", "Rank all-time heavyweight rivalries", "Ask if fight actually happens"],
+   sources:[{"name": "Virlo Dec 13", "url": "https://virlo.ai/trending/2026-12-13"}]},
+  {id:"v5",category:"Viral",heat:"Rising",heatScore:76,views:"93K views/hr (Virlo)",
+   title:"Morgan Rogers / Cole Palmer celebration incident",
+   summary:"Celebration incident clips spread in UK feeds at 93K views/hr.",
+   why:"Celebration drama clips get replayed and memed.",
+   angles:["React to the celebration", "Best/worst celebrations ever", "Ask fans: funny or disrespectful?"],
+   sources:[{"name": "Virlo Dec 13", "url": "https://virlo.ai/trending/2026-12-13"}]},
+  {id:"v6",category:"Viral",heat:"Cooling",heatScore:72,views:"86K views/hr (Virlo)",
+   title:"National Jacky Liang Day rallies in New York",
+   summary:"Rally coverage spread at 86K views/hr on Dec 13.",
+   why:"Street rally footage travels beyond local feeds.",
+   angles:["Explain what the day is about, sourced", "Share verified rally facts", "Ask followers what they know"],
+   sources:[{"name": "Virlo Dec 13", "url": "https://virlo.ai/trending/2026-12-13"}]},
+  {id:"v7",category:"Viral",heat:"Cooling",heatScore:68,views:"79K views/hr (Virlo)",
+   title:"Trisha Paytas predicts SNL debut for Slayyyter",
+   summary:"Paytas prediction clips rose in US feeds at 79K views/hr.",
+   why:"Creator prediction + pop fandom = comment bait.",
+   angles:["Agree or disagree with prediction", "Dream SNL musical guests", "Creator-to-mainstream pipeline"],
+   sources:[{"name": "Virlo Dec 13", "url": "https://virlo.ai/trending/2026-12-13"}]},
+  {id:"v8",category:"Viral",heat:"Cooling",heatScore:64,views:"64K views/hr (Virlo)",
+   title:"Lucia Caminos vs Jason Duval edits and ship",
+   summary:"GTA VI character edits/ship content at 64K views/hr globally.",
+   why:"Fan edits keep GTA VI hype alive between trailers.",
+   angles:["Make your own character edit", "Ship or skip debate", "GTA VI wishlist post"],
+   sources:[{"name": "Virlo Dec 13", "url": "https://virlo.ai/trending/2026-12-13"}]},
+  {id:"v9",category:"Viral",heat:"Cooling",heatScore:60,views:"61K views/hr (Virlo)",
+   title:"Gotye sues Doechii over sampling 'Somebody That I Used to Know'",
+   summary:"Sampling lawsuit talk rose in US feeds at 61K views/hr.",
+   why:"Sample clearance fights spark creator copyright debate.",
+   angles:["Explain sampling rules for creators", "Fair use or infringement poll", "Famous sample lawsuits ranked"],
+   sources:[{"name": "Virlo Dec 13", "url": "https://virlo.ai/trending/2026-12-13"}]},
+  {id:"v10",category:"Viral",heat:"Cooling",heatScore:56,views:"55K views/hr (Virlo)",
+   title:"AI agents communicating in ways humans can't interpret",
+   summary:"AI-agent communication clips steady in UK feeds at 55K views/hr.",
+   why:"AI mystery content hooks tech and conspiracy audiences.",
+   angles:["Explain what is actually shown, sourced", "Ask: breakthrough or hype?", "AI safety plain-English post"],
+   sources:[{"name": "Virlo Dec 13", "url": "https://virlo.ai/trending/2026-12-13"}]},
+  {id:"l3",category:"Texas/Local",heat:"Rising",heatScore:74,views:"Statewide program Dec 13",
+   title:"Gov.-elect Hinojosa first-100-days: $1,500 household payments, rate freeze",
+   summary:"Hinojosa discussed $1,500 per Texas household from rainy-day fund, electricity-rate freeze, gas-tax suspension, universal pre-K shift.",
+   why:"Hits household budgets, bills, schools, taxes statewide.",
+   angles:["Who qualifies for $1,500, who approves?", "Can governor freeze rates legally?", "Voucher repeal vs pre-K compromise"],
+   sources:[{"name": "Inside Texas Politics summary", "url": "https://ceointerviews.ai/interview/3537502/"}]},
+  {id:"l4",category:"Texas/Local",heat:"Rising",heatScore:72,views:"KXAN State of Texas Dec 13, 14 markets",
+   title:"Texas may not get promised $7.5B Operation Lone Star reimbursement",
+   summary:"DHS Secretary Mullin said $7.5B border reimbursement 'isn't guaranteed'; Texas cites $11.1B costs; bipartisan Texas leaders pushed back.",
+   why:"2%+ of state budget; unusual Texas-vs-Washington fight.",
+   angles:["Approved in writing \u2014 why waiting?", "Receipts or reversal?", "Budget impact if shrinks"],
+   sources:[{"name": "KTTZ", "url": "https://radio.kttz.org/2026-12-10/dhs-secretary-says-texas-may-not-get-7-5-billion-in-border-security-reimbursements"}, {"name": "Texas Gazette", "url": "https://txgazette.com/articles/opinion-washington-approved-texas-border-money-mullin-should-pay-it"}]},
+  {id:"l5",category:"Texas/Local",heat:"Rising",heatScore:70,views:"Dec 13 Texas coverage",
+   title:"Boca Chica State Park sale to SpaceX advances",
+   summary:"Parks commission began public process on possibly selling ~1,300 acres around Starbase; Hinojosa asked pause; beach not included.",
+   why:"Public land + SpaceX + environment + transition fight.",
+   angles:["What is/isn't being sold?", "'Texas not for sale' vs security offer", "Can Hinojosa stop it Jan 19?"],
+   sources:[{"name": "Plain Spoken News", "url": "https://plainspokennews.com/2026/12/boca-chica-park-spacex/"}, {"name": "KEDT", "url": "https://www.kedt.org/texas-news/2026-12-11/commission-revives-proposal-to-sell-land-in-boca-chica-state-park-to-spacex"}]},
+  {id:"l6",category:"Texas/Local",heat:"Rising",heatScore:68,views:"ERCOT report, Dec 13 opinion coverage",
+   title:"Texas data centers could get $212B assistance; only 16% cite incentives",
+   summary:"ERCOT analyzed 429 facilities: ~$212B state/local assistance lifetime, sales-tax exemption ~$167B, only 16% cite incentives as reason to come.",
+   why:"Two-thirds of biennial budget; grid/water/tax questions.",
+   angles:["Coming anyway \u2014 why give $212B?", "Construction vs permanent jobs", "Who pays grid/water?"],
+   sources:[{"name": "Lubbock Chronicle", "url": "https://www.lubbockchronicle.com/p/fewer-than-1-in-6-data-center-operators-say-they-want-to-come-to-texas-for-its-tax-incentives"}, {"name": "GovTech", "url": "https://www.govtech.com/policy/texas-data-center-boom-could-triple-power-grid-demand"}]},
+  {id:"l7",category:"Texas/Local",heat:"Cooling",heatScore:66,views:"Dec 13 briefing",
+   title:"AG-elect Nathan Johnson vows end Paxton gender-transition investigations",
+   summary:"Johnson will end investigations into doctors/clinics/families in January; SB14 ban remains in force.",
+   why:"Major enforcement reversal in contested medical policy.",
+   angles:["Ending investigations \u2260 repealing SB14", "What happens to Medicaid case?", "Discretion or refusal to enforce?"],
+   sources:[{"name": "StatePageTX Dec 13", "url": "https://tx.thestatepage.com/briefing/2026-12-13/midday"}]},
+  {id:"l8",category:"Texas/Local",heat:"Cooling",heatScore:64,views:"Updated Dec 13",
+   title:"Federal hemp-THC ban takes effect; Texas keeps state rules",
+   summary:"Federal 0.4mg THC cap effectively bans most hemp THC products; Texas agencies say state laws remain, cannot shield from federal enforcement.",
+   why:"Shops/consumers face conflicting rulebooks statewide.",
+   angles:["Legal in Texas, illegal federally \u2014 what sells?", "Banks/shippers enforce first?", "Products disappearing list"],
+   sources:[{"name": "Texas Gazette", "url": "https://txgazette.com/articles/federal-hemp-thc-ban-takes-effect-but-texas-says-it-wont-enforce-it"}, {"name": "Texas Policy Research", "url": "https://www.texaspolicyresearch.com/texas-keeps-its-hemp-laws-as-federal-thc-ban-takes-effect/"}]},
+  {id:"l9",category:"Texas/Local",heat:"Cooling",heatScore:62,views:"Updated Dec 13",
+   title:"Paxton asks judge to end DACA nationwide in final weeks",
+   summary:"Texas + 8 states asked Judge Hanen for final judgment ending DACA nationwide; ~72,370 recipients in Texas; renewals still open.",
+   why:"Work authorization/deportation protection for hundreds of thousands.",
+   angles:["DACA not ended \u2014 what was asked", "Can Paxton lock ruling before Johnson?", "What employers/families watch"],
+   sources:[{"name": "Texas Gazette", "url": "https://txgazette.com/articles/paxton-asks-judge-to-end-daca-nationwide-in-his-final-weeks-as-ag"}, {"name": "Inside Higher Ed", "url": "https://www.insidehighered.com/news/quick-takes/2026/12/10/texas-ag-paxton-makes-last-push-end-daca-nationwide"}]},
+  {id:"l10",category:"Texas/Local",heat:"Cooling",heatScore:60,views:"KXAN State of Texas Dec 13",
+   title:"Camp Mystic flood lawsuits return to Texas state court",
+   summary:"Federal judge returned five wrongful-death suits to Travis County state court; families clear procedural hurdle toward jury trial.",
+   why:"Accountability venue: public jury vs arbitration/bankruptcy.",
+   angles:["Why state court matters", "Jury vs arbitration explained", "Camp safety/flood warnings"],
+   sources:[{"name": "KXAN via YouTube", "url": "https://www.youtube.com/watch?v=1TFWPcVF6m4"}, {"name": "SCD Law summary", "url": "http://scd-law.com/blog/camp-mystic-lawsuits-remand-joint-trial-texas-families/"}]},
+  {id:"m3",category:"Money",heat:"Rising",heatScore:76,views:"Dow Jones top markets Dec 13",
+   title:"Fed signals more hikes in 2027; Kashkari: inflation 'way too high'",
+   summary:"Kashkari said inflation remains way too high after second 2026 hike to 4.00-4.25%; projections imply two more hikes in 2027.",
+   why:"Mortgages/cards/auto/small-business borrowing costs.",
+   angles:["Rate cuts off table explainer", "Cost of two hikes to household", "Why hike despite weaker payrolls"],
+   sources:[{"name": "InvestingLive", "url": "https://investinglive.com/central-banks/fed-s-kashkari-says-inflation-is-still-way-too-high-after-two-hikes-more-seen-in-2027/"}, {"name": "Morningstar/Dow Jones", "url": "https://www.morningstar.com/news/dow-jones/202612131070/dow-jones-top-markets-headlines-at-9-pm-et-stock-futures-are-rising-ahead-of-oracle-micron-earnings-kashkari"}]},
+  {id:"m4",category:"Money",heat:"Rising",heatScore:74,views:"Energy/markets coverage Dec 13",
+   title:"Oil plunges ~6% as Iran-war risk premium unwinds",
+   summary:"Brent $84.77, WTI $77.20 lowest since August after House vote curbing Iran hostilities and Israel PM change.",
+   why:"Gasoline/shipping/food costs vs energy jobs.",
+   angles:["Will pump prices actually fall?", "Airlines vs oil majors winners", "Hormuz risk remains?"],
+   sources:[{"name": "AtheNews", "url": "https://www.athenews.com/2026/12/oil-falls-five-percent-lowest-since-august-iran-premium.html"}, {"name": "EnergyNow", "url": "https://energynow.ca/2026/12/closing-the-week-oil-prices-plunge-on-iran-peace-hopes-wti-and-brent-lose-more-than-7-for-the-week/"}]},
+  {id:"m5",category:"Money",heat:"Rising",heatScore:72,views:"Dow Jones/Barron's Dec 13",
+   title:"Anthropic enters Nasdaq-100; CoreWeave exits after six months",
+   summary:"Anthropic, GM, Hilton, Kimberly-Clark, Medline join before Dec 21; CoreWeave among departures.",
+   why:"Index funds forced buying/selling; leadership reversal.",
+   angles:["Index inclusion for 401(k) investors", "CoreWeave rise and fall", "Quadruple-witching volatility"],
+   sources:[{"name": "Barron's", "url": "https://www.barrons.com/articles/anthropic-nasdaq-100-stock-additions-7a4e0f00"}, {"name": "StockAnalysis", "url": "https://stockanalysis.com/news/nasdaq-100-reconstitution-2026-coreweave-out/"}]},
+  {id:"m6",category:"Money",heat:"Rising",heatScore:70,views:"WSJ Dec 13",
+   title:"Value stocks beat growth by widest margin since 2000",
+   summary:"Russell 1000 Value +18% in 2026 vs Growth -9.8%, 27.8-point gap widest since 2000.",
+   why:"Rotation to steadier names; value no longer cheap.",
+   angles:["Boring stocks winning post", "Is value still cheap?", "2000-style rotation for retirement"],
+   sources:[{"name": "WSJ", "url": "https://www.wsj.com/finance/stocks/value-stocks-are-outperforming-high-growth-firms-by-widest-margin-since-2000-2704d28e"}, {"name": "Seeking Alpha", "url": "https://seekingalpha.com/news/4681919-value-stocks-outperform-growth-by-widest-margin-since-2000---wsj"}]},
+  {id:"m7",category:"Money",heat:"Cooling",heatScore:66,views:"Crypto recaps Dec 13",
+   title:"Bitcoin tries to end nine-week losing streak near $48,000",
+   summary:"Bitcoin ~$47,933 Sunday, avoiding tenth weekly decline; Fear & Greed 7 extreme fear.",
+   why:"Tests crypto drawdown stabilization; ETF implications.",
+   angles:["Bottom or dead-cat bounce?", "Extreme fear contrarian signal", "Levels traders watch"],
+   sources:[{"name": "Motley Fool", "url": "https://www.fool.com/coverage/stock-market-today/2026/12/13/crypto-market-today-dec-13-bitcoin-hovers-near-usd48-000-as-historic-10-week-losing-streak-looms/"}, {"name": "Scion recap", "url": "https://scion.trade/en/market-recap/2026-12-13"}]},
+  {id:"m8",category:"Money",heat:"Cooling",heatScore:64,views:"Dec 13 update",
+   title:"Shutdown averted; funding extended to March 19, 2027",
+   summary:"Senate passed stopgap 82-14, Trump signed Dec 12; most agencies funded through March 19, 2027.",
+   why:"Federal workers/contractors/travelers avoid shutdown; March cliff.",
+   angles:["March deadline meaning", "Governing by stopgap debate", "Programs protected full year"],
+   sources:[{"name": "KNKX", "url": "https://www.knkx.org/2026-12-11/senate-passes-stopgap-bill-to-extend-government-funding-averting-a-shutdown"}]},
+  {id:"m9",category:"Money",heat:"Cooling",heatScore:62,views:"Earnings roundups Dec 13",
+   title:"Costco profit jump powered by tariff refunds",
+   summary:"Q1 sales +12.7% to $74.36B, EPS $5.66 incl. $0.73 tariff refunds/tax benefits; $305M refunds reinvested partly in prices.",
+   why:"Tariffs directly tied to consumer prices.",
+   angles:["Are refunds lowering grocery prices?", "Headline vs underlying earnings", "When refund tailwind ends"],
+   sources:[{"name": "Narrowit", "url": "https://www.narrowit.com/news/costco-q1-profit-jumps-26-percent-one-time-gains-2026-12-10"}, {"name": "FinanceTrendWire", "url": "https://www.financetrendwire.com/articles/costco-q1-fiscal-2027-earnings-net-sales-74-36-billion-tariff-refunds"}]},
+  {id:"m10",category:"Money",heat:"Cooling",heatScore:60,views:"Credit reviews Dec 13",
+   title:"Regional banks and junk credit show stress pockets",
+   summary:"KRE/XLF down ~17% from summer peak; high-yield spreads 376bp, CCC 1,381bp through Dec 10.",
+   why:"Stress in weaker borrowers/regional lenders, CRE/small-business lending.",
+   angles:["2023 bank stress returning?", "Why CCC feels hikes first", "Credit spreads plain English"],
+   sources:[{"name": "CEO Frontier", "url": "https://ceofrontier.com/articles/17-slide-in-regional-bank-stocks-flags-credit-stress-sitco-says"}, {"name": "Piedmont Crescent", "url": "https://piedmontcrescentcapital.com/fed-hiked-edge-tightened-share-prices/"}]}
   ]
 };
 var TOPICS = DAILY_DATA.topics.map(function(t){ t.dayOffset=-1; return t; });
 var CATEGORIES = ["Politics","Culture","Sports","Viral","Texas/Local","Money"];
+function displayCat(c){ return c==="Texas/Local" ? "Local" : c; }
 var TABS = ["Yesterday"].concat(CATEGORIES);
 var activeTab = "Yesterday";
 var favorites = []; // topic ids
@@ -357,7 +625,7 @@ function toast(msg){
 function renderTabs(){
   var html = "";
   TABS.forEach(function(c){
-    var label = c==="Yesterday" ? "🔥 Yesterday" : c;
+    var label = c==="Yesterday" ? "🔥 Yesterday" : (c==="Texas/Local" ? "📍 Local" : c);
     html += '<button type="button" role="tab" aria-selected="' + (c===activeTab) + '" class="tab' + (c===activeTab ? " on" : "") + '" data-tab="' + esc(c) + '">' + esc(label) + "</button>";
   });
   $("tabBar").innerHTML = html;
@@ -384,7 +652,7 @@ function cardHtml(t, rank){
   return '<div class="topic"><details>'
     + '<summary>'
     + (rank ? '<span class="rank">#' + rank + '</span>' : '')
-    + '<span class="tag cat">' + esc(t.category) + '</span> '
+    + '<span class="tag cat">' + esc(displayCat(t.category)) + '</span> '
     + '<span class="tag ' + t.heat.toLowerCase() + '">' + esc(t.heat) + "</span>"
     + "<h3>" + esc(t.title) + "</h3>"
     + "</summary>"
@@ -425,16 +693,47 @@ function renderTab(){
   var shown = all.filter(function(tp){ return matches(tp, q); });
   var heading = activeTab==="Yesterday"
     ? "🔥 Yesterday's Top 10 — " + DAILY_DATA.label
-    : "🏆 Top " + Math.min(10,all.length) + " in " + activeTab + " — " + DAILY_DATA.label;
+    : "🏆 Top " + Math.min(10,all.length) + " in " + displayCat(activeTab) + " — " + DAILY_DATA.label;
   var html = '<div class="datehead">' + esc(heading) + "</div>";
   if(activeTab!=="Yesterday" && all.length<10)
-    html += '<p class="hint">Showing ' + all.length + " sourced " + esc(activeTab) + " topics in this daily library — the daily library fills toward a full Top 10 per category.</p>";
+    html += '<p class="hint">Showing ' + all.length + " sourced " + esc(displayCat(activeTab)) + " topics in this daily library — the daily library fills toward a full Top 10 per category.</p>";
+
+  if(activeTab==="Texas/Local"){
+    var place=null; try{ place=JSON.parse(localStorage.getItem("manbot_local_place")||"null"); }catch(e){}
+    html += '<div class="authbox" style="margin:10px 0"><p><strong>📍 Your local Top 10.</strong> ';
+    if(place && place.city){
+      html += 'Showing the daily local library (currently Texas-based) for <strong>'+esc(place.city)+(place.state?", "+esc(place.state):"")+'</strong>. ';
+      if(place.state && !/texas|tx/i.test(place.state)) html += 'Honest note: our daily local library is Texas-based right now, so the 10 topics below are Texas topics — use your city links for home. ';
+      var q1=encodeURIComponent(place.city+" "+(place.state||"")+" news");
+      var q2=encodeURIComponent(place.city+" "+(place.state||"")+" trending");
+      html += '</p><p>📰 <a href="https://news.google.com/search?q='+q1+'" target="_blank" rel="noopener">Google News search: '+esc(place.city)+' news</a> · 🔥 <a href="https://news.google.com/search?q='+q2+'" target="_blank" rel="noopener">'+esc(place.city)+' trending search</a> <em>(search links, not curated topics)</em></p>';
+    } else {
+      html += 'Tap below and we will save your city/state on this device and add your city news links. The 10 topics below are today\'s Texas-based local library.</p>';
+    }
+    html += '<button type="button" class="limebtn" id="useLocBtn">📍 Use my location</button> <span class="hint" id="localNote" role="status"></span></div>';
+  }
   html += '<div class="cards">' + shown.map(function(tp){ return cardHtml(tp, all.indexOf(tp)+1); }).join("") + "</div>";
   $("tabPanel").innerHTML = html;
   $("noResults").style.display = shown.length ? "none" : "block";
-  $("resultNote").textContent = shown.length + " of " + all.length + " topics in the " + activeTab + " tab"
+  $("resultNote").textContent = shown.length + " of " + all.length + " topics in the " + displayCat(activeTab) + " tab"
     + (q ? ' matching "' + q + '"' : "") + ". Tap a title to expand; sources stay visible.";
   bindCards($("tabPanel"));
+  var lb=$("useLocBtn");
+  if(lb) lb.addEventListener("click", function(){
+    var note=$("localNote");
+    if(!navigator.geolocation){ note.textContent=" Location is not available in this browser."; return; }
+    note.textContent=" Finding your location…";
+    navigator.geolocation.getCurrentPosition(function(pos){
+      fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude="+pos.coords.latitude+"&longitude="+pos.coords.longitude+"&localityLanguage=en")
+      .then(function(r){ if(!r.ok) throw new Error("geocode "+r.status); return r.json(); })
+      .then(function(d){
+        var city=d.city||d.locality||""; var state=d.principalSubdivision||"";
+        if(!city) throw new Error("no city found");
+        try{ localStorage.setItem("manbot_local_place", JSON.stringify({city:city,state:state})); }catch(e){}
+        renderTab();
+      }).catch(function(e){ note.textContent=" Could not look up your city ("+e.message+"). The Texas local Top 10 below still works."; });
+    }, function(err){ note.textContent=" Location blocked or unavailable ("+err.message+"). Allow location in your browser, or use the Texas local Top 10 below."; }, {timeout:10000});
+  });
 }
 
 function makeMine(id){
