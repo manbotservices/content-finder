@@ -227,372 +227,1446 @@
    never invent view counts. Sources are exact URLs.
    ============================================================ */
 var DAILY_DATA = {
-  date: "2026-12-13",
-  label: "Sunday, December 13, 2026",
-  rankingNote: "Ranked by reported views/engagement where available (Virlo TikTok/Instagram scan, Dec 13) plus news coverage signals.",
-  top10: ["d1","d2","d3","d4","d5","d6","d7","d8","d9","d10"],
-  topics: [
-  {id:"d1",category:"Sports",heat:"Peak",heatScore:98,views:"424K views/hr (Virlo, Dec 13)",
-   title:"Diego Lopes shocks UFC 335",
-   summary:"Diego Lopes' UFC 335 moment was the most-watched trending topic on TikTok/Instagram on Dec 13.",
-   why:"Fight-night shock clips travel fast — one finish, millions of replays and arguments.",
-   angles:["React to the finish and ask: upset of the year?","Break down the moment it turned, frame by frame","Ask fans who should be next for Lopes"],
-   sources:[{name:"Virlo — What was trending Dec 13, 2026",url:"https://virlo.ai/trending/2026-12-13"}]},
-  {id:"d2",category:"Culture",heat:"Peak",heatScore:94,views:"355K views/hr · top videos 4.7M (Virlo)",
-   title:"Harry Potter HBO series drops two-episode premiere event",
-   summary:"The new Harry Potter series on HBO premiered with a two-episode event and dominated pop-culture feeds.",
-   why:"A beloved franchise plus a new cast equals instant debate from two generations of fans.",
-   angles:["Give your honest first-episode verdict, no spoilers","Ask: does the new cast live up to the originals?","Rank the moments that gave you chills"],
-   sources:[{name:"Virlo — What was trending Dec 13, 2026",url:"https://virlo.ai/trending/2026-12-13"}]},
-  {id:"d3",category:"Viral",heat:"Peak",heatScore:90,views:"287K views/hr (Virlo)",
-   title:"Real-life 'Up' house helium balloon flight",
-   summary:"A real house lifted by helium balloons, straight out of Pixar's Up, went viral across platforms.",
-   why:"Pure visual wonder — people share it before they even finish watching.",
-   angles:["Film your reaction and ask where you'd fly it","Ask followers: dream destination if your house could fly?","Make your own mini version with a model house"],
-   sources:[{name:"Virlo — What was trending Dec 13, 2026",url:"https://virlo.ai/trending/2026-12-13"}]},
-  {id:"d4",category:"Viral",heat:"Peak",heatScore:88,views:"250K views/hr (Virlo)",
-   title:"Punch the baby macaque dies — viral monkey story continues",
-   summary:"Punch, the baby Japanese macaque who went viral hugging a stuffed orangutan, died Dec 11; tributes flooded feeds Dec 13.",
-   why:"The internet fell in love with him in February — grief posts get shared with heart, not hype.",
-   angles:["Share a respectful tribute with his story in 60 seconds","Ask followers for the animal video that got them through a hard year","Talk about why animal stories hit harder than news"],
-   sources:[{name:"Virlo — What was trending Dec 13, 2026",url:"https://virlo.ai/trending/2026-12-13"},{name:"TrendRundown — trending Dec 13",url:"https://trendrundown.com/trends"}]},
-  {id:"d5",category:"Viral",heat:"Rising",heatScore:84,views:"220K views/hr (Virlo)",
-   title:"Kai Cenat MCU crossovers + Avengers/Doombreak meme momentum",
-   summary:"Kai Cenat MCU crossover content and Avengers meme momentum kept climbing on Dec 13.",
-   why:"Streamer fandom plus Marvel fandom is a meme engine that never cools.",
-   angles:["Make your own crossover casting pick and defend it","React to the funniest Doombreak memes","Ask: which streamer belongs in the MCU?"],
-   sources:[{name:"Virlo — What was trending Dec 13, 2026",url:"https://virlo.ai/trending/2026-12-13"}]},
-  {id:"d6",category:"Culture",heat:"Rising",heatScore:78,views:"163K views/hr (Virlo)",
-   title:"The Simpsons back behind the wheel in 2026 game",
-   summary:"Simpsons Hit & Run remaster buzz put Springfield back in gaming feeds.",
-   why:"Nostalgia gaming is undefeated — millennials and Gen Z meet in the comments.",
-   angles:["Show your favorite Hit & Run memory","Ask: best licensed game ever made?","Compare 2003 graphics vs the remaster"],
-   sources:[{name:"Virlo — What was trending Dec 13, 2026",url:"https://virlo.ai/trending/2026-12-13"}]},
-  {id:"d7",category:"Sports",heat:"Peak",heatScore:92,views:"Sunday NFL Week 14 (Dec 13)",
-   title:"NFL Week 14 chaos: Bills 40–37 Packers, Bengals stun Chiefs 30–20",
-   summary:"Buffalo edged Green Bay 40-37 on Sunday night, Cincinnati forced 3 Mahomes turnovers to beat Kansas City 30-20, Carolina scored 52, and San Francisco clinched the NFC West.",
-   why:"Playoff races flipped in one Sunday — every fanbase has a take today.",
-   angles:["Give your Week 14 winners/losers in 60 seconds","Ask: are the Chiefs in real trouble?","Pick your Super Bowl favorite after Sunday"],
-   sources:[{name:"WTBX — NFL roundup Dec 13",url:"https://wtbx.com/2026/12/13/nfl-roundup-bengals-force-3-mahomes-turnovers-knock-off-chiefs/"},{name:"Pro Football News Hub — Seven From Sunday",url:"https://profootballnewshub.com/nfl/news/nfl-press-seven-from-sunday-week-14"}]},
-  {id:"d8",category:"Politics",heat:"Rising",heatScore:82,views:"G20 opens Dec 14–15 in Miami",
-   title:"G20 in Miami: Trump hosts Xi, shutdown averted through March 19",
-   summary:"World leaders landed in Miami for the G20 at Doral Dec 14-15, with Xi Jinping attending, after Trump signed a stopgap bill keeping government open through March 19.",
-   why:"Trade, AI, energy and a Trump-Xi meeting — markets and politics watchers are locked in.",
-   angles:["Explain in plain English what the G20 could change for prices","Ask followers: deal or drama in Miami?","Track one promise from the summit and grade it later"],
-   sources:[{name:"Journal of Occurrences — World Brief Dec 13",url:"https://www.journalofoccurrences.com/world-brief-evening-december-13-2026/"},{name:"Winradar — World Dispatch",url:"https://winradradio.substack.com/p/world-dispatch-the-stopgap-signed"}]},
-  {id:"d9",category:"Texas/Local",heat:"Rising",heatScore:76,views:"Texas top stories Dec 13",
-   title:"Texas takes delivery of nearly $500M in gold; Pecos wastewater fight opens",
-   summary:"Texas took delivery of 334 gold bars (~133,000 troy ounces) bought with Rainy Day Fund assets, while TCEQ opened comment on draft permits to release treated oilfield wastewater into the Pecos River watershed.",
-   why:"Gold bars and West Texas water — two stories Texans will argue about at every table.",
-   angles:["Ask: smart hedge or stunt — Texas gold edition","Explain the Pecos permits in plain English for locals","Ask West Texans where they stand on produced water"],
-   sources:[{name:"Hood County Express — News Around Texas Dec 13",url:"https://hoodcountyexpress.com/news/news-around-texas-december-13-2026"}]},
-  {id:"d10",category:"Money",heat:"Rising",heatScore:80,views:"AI stocks steady after selloff",
-   title:"AI stock shakeout: Nvidia down, Micron jumps, futures steady",
-   summary:"AI shares steadied after a rough week — Nvidia fell over 8% on the week while Micron jumped 6.6% Friday, with Oracle and Micron earnings ahead.",
-   why:"Everyone with a 401(k) or a trading app felt this week — money fear travels fast.",
-   angles:["Explain the AI split in 60 seconds, no jargon","Ask followers: buying the dip or staying out?","Show what a red week does to a small account"],
-   sources:[{name:"AInvest — The AI Boom Didn't Break",url:"https://www.ainvest.com/news/the-ai-boom-did-not-break-its-financing-did-2612/"},{name:"MarketBeat — Large cap stocks Dec 13",url:"https://www.marketbeat.com/instant-alerts/list-large-cap-stocks-to-follow-today-december-13th-2026-12-13/"}]},
-  {id:"d11",category:"Politics",heat:"Rising",heatScore:74,views:"144K views/hr (Virlo)",
-   title:"Belgrade explosives plant blasts — toll rises to 14",
-   summary:"Explosions at the Prva Iskra explosives factory near Belgrade killed 14 and injured over 1,700, with thousands still out of their homes.",
-   why:"Shocking footage plus a rising toll keeps it in global feeds.",
-   angles:["Share verified facts only, link sources, no speculation","Talk about industrial safety near neighborhoods","Ask what questions officials must answer"],
-   sources:[{name:"Virlo — What was trending Dec 13, 2026",url:"https://virlo.ai/trending/2026-12-13"},{name:"Journal of Occurrences — World Brief Dec 13",url:"https://www.journalofoccurrences.com/world-brief-evening-december-13-2026/"}]},
-  {id:"d12",category:"Culture",heat:"Rising",heatScore:72,views:"128K views/hr (Virlo)",
-   title:"The Weeknd & Justice at The Game Awards + GTA VI score buzz",
-   summary:"The Weeknd and Justice performed live at The Game Awards while GTA VI score talk spread.",
-   why:"Music plus gaming fandoms collide — clips get reposted everywhere.",
-   angles:["Rank the Game Awards performances","Ask: GTA VI hype — still real or worn out?","Make a beat inspired by the performance in Music Studio"],
-   sources:[{name:"Virlo — What was trending Dec 13, 2026",url:"https://virlo.ai/trending/2026-12-13"}]},
-  {id:"d13",category:"Texas/Local",heat:"Rising",heatScore:70,views:"Texas top 5, Dec 13",
-   title:"TikTok appeals Texas age-rating order; unemployment site disrupted",
-   summary:"TikTok appealed a Texas judge's order barring 13+/Teen app-store ratings for Texas users, while Texas Workforce Commission online unemployment services were disrupted after a cyber incident.",
-   why:"App ratings and benefits access hit Texas families directly.",
-   angles:["Ask Texas parents: who should rate the apps?","Explain what to do if unemployment site is down","Poll followers on phone rules for teens"],
-   sources:[{name:"Hood County Express — News Around Texas Dec 13",url:"https://hoodcountyexpress.com/news/news-around-texas-december-13-2026"}]},
-  {id:"d14",category:"Money",heat:"Rising",heatScore:68,views:"Dow Jones headlines Dec 13",
-   title:"Netflix pays $3.5B+ for World Cup rights; Eli Lilly GLP-1 pill approved",
-   summary:"Netflix is reportedly paying at least $3.5 billion for US men's World Cup broadcast rights, and Eli Lilly's GLP-1 pill won approval for type 2 diabetes.",
-   why:"Sports money and weight-loss medicine — two of the biggest money stories in America.",
-   angles:["Ask: would you pay Netflix for the World Cup?","Explain what a GLP-1 pill changes, carefully and sourced","Compare streaming sports costs for a family"],
-   sources:[{name:"Morningstar/Dow Jones — Top headlines Dec 13",url:"https://www.morningstar.com/news/dow-jones/202612131069/dow-jones-top-company-headlines-at-9-pm-et-astrazeneca-nears-rhythm-deal-that-could-top-105-billion-bp"}]},
-  {id:"d15",category:"Sports",heat:"Rising",heatScore:66,views:"Week 14 final scores",
-   title:"Panthers hang 52 on Saints; 49ers clinch NFC West",
-   summary:"Carolina tied its franchise scoring record in a 52-35 win over New Orleans, and San Francisco beat the Rams 27-12 to clinch the NFC West and the first playoff spot.",
-   why:"Record scoring and the first playoff clinch give fans receipts to post.",
-   angles:["Ask: Panthers for real or Saints collapse?","Grade every NFC contender after Sunday","Make a meme of the 52-point scoreboard"],
-   sources:[{name:"Pro Football News Hub — Seven From Sunday",url:"https://profootballnewshub.com/nfl/news/nfl-press-seven-from-sunday-week-14"}]},
-  {id:"d16",category:"Politics",heat:"Cooling",heatScore:58,views:"World brief Dec 13",
-   title:"China earthquake kills at least 39 in Gansu; Hormuz tanker claims disputed",
-   summary:"A magnitude 5.8 quake in Gansu killed at least 39, while Iran's claim of five tankers hitting mines in the Strait of Hormuz was denied by US Central Command.",
-   why:"Disaster plus disputed war claims — verify before sharing is the story.",
-   angles:["Teach followers how you verify breaking claims","Share only sourced updates with links","Ask what info people trust in a crisis"],
-   sources:[{name:"Journal of Occurrences — World Brief Dec 13",url:"https://www.journalofoccurrences.com/world-brief-evening-december-13-2026/"}]}
-,
-  {id:"p4",category:"Politics",heat:"Rising",heatScore:75,views:"2.6K likes \u00b7 430 comments (Al Jazeera IG, Dec 13)",
-   title:"Final House balance: Democrats 260, Republicans 175",
-   summary:"Republicans won Louisiana's final two House runoffs, closing midterms with Democrats holding a 260-175 House majority, largest since 1990.",
-   why:"Finalizes incoming Congress; investigations and limits on Trump are next.",
-   angles:["Ask what a 260-seat majority should do first", "Explain what Democrats can pass or block", "Poll: legislation, oversight, or impeachment?"],
-   sources:[{"name": "WSJ", "url": "https://www.wsj.com/politics/elections/democrats-finish-with-260-house-seats-after-gop-wins-final-races-in-louisiana-d9535f4c"}, {"name": "Al Jazeera English IG", "url": "https://www.instagram.com/reel/Dg5sCWXit7J/"}]},
-  {id:"p5",category:"Politics",heat:"Rising",heatScore:71,views:"CNN + AP coverage Dec 13",
-   title:"Israel's new Eisenkot government signals diplomatic shift",
-   summary:"Foreign Minister Yair Lapid called Gaza's suffering a 'human tragedy' and promised dramatic foreign-policy changes; PM Eisenkot prepares to meet Trump at Mar-a-Lago.",
-   why:"Post-Netanyahu tone change while strikes continue \u2014 debate over real policy change.",
-   angles:["Compare Lapid language vs previous government", "Ask what Eisenkot should seek from Trump", "Explain the Oct 7 state inquiry"],
-   sources:[{"name": "CNN", "url": "https://www.cnn.com/2026/12/13/middleeast/israel-foreign-minister-gaza-intl?cid=external-feeds_iluminar_meta"}, {"name": "WVLT/AP", "url": "https://www.wvlt.tv/2026/12/13/trump-will-host-new-israeli-pm-eisenkot-upcoming-talks-florida/"}]},
-  {id:"p6",category:"Politics",heat:"Rising",heatScore:67,views:"Dec 13 truce reporting",
-   title:"Ukraine holiday truces and possible record prisoner exchange",
-   summary:"Russia and Ukraine backed short New Year/Orthodox Christmas ceasefires and prepared a possible 3,404-person prisoner exchange; Dec 24-26 pause not agreed.",
-   why:"Largest proposed exchange of the war, yet fighting and core disputes continue.",
-   angles:["Explain what is actually agreed vs not", "Follow families awaiting exchange", "Ask: trust-building or regrouping?"],
-   sources:[{"name": "Worldview Ledger", "url": "https://worldviewledger.com/articles/russia-and-ukraine"}, {"name": "Hindsight Media", "url": "https://hindsight.media/stories/russia-ukraine-holiday-ceasefires-putin-donetsk"}]},
-  {id:"p7",category:"Politics",heat:"Rising",heatScore:63,views:"DNC announcement Dec 13",
-   title:"Philadelphia picked for 2028 Democratic National Convention",
-   summary:"DNC announced Philadelphia hosts the 2028 convention Aug 7-10, 2028 at Xfinity Mobile Arena.",
-   why:"Battleground Pennsylvania centered in next presidential cycle.",
-   angles:["Why Philly beat Atlanta/Chicago/Denver", "What it means for PA voters/business", "Early 2028 nominee speculation"],
-   sources:[{"name": "DNC", "url": "https://democrats.org/dnc-announces-philadelphia-to-host-2028-democratic-national-convention/"}, {"name": "USA TODAY", "url": "https://www.usatoday.com/story/news/politics/2026/12/13/2028-democratic-convention-philadelphia/93221533007/"}]},
-  {id:"p8",category:"Politics",heat:"Cooling",heatScore:56,views:"660 likes (NBC IG, Dec 13)",
-   title:"First post-midterm poll: Trump 36%, 2028 race forming",
-   summary:"NBC Decision Desk Poll: Trump approval 36%, 48% support impeachment, Vance/Rubio tied 32% among Republicans, Harris leads Democrats 22%.",
-   why:"Trump standing + impeachment + first 2028 numbers in one snapshot.",
-   angles:["Vance or Rubio \u2014 who inherits GOP?", "Harris lead: strength or name recognition?", "Should 48% impeachment move Congress?"],
-   sources:[{"name": "NBC News IG", "url": "https://www.instagram.com/reel/Dg5gsK7y-jt/"}, {"name": "Washington Examiner", "url": "https://www.washingtonexaminer.com/news/campaigns/presidential/4832950/jd-vance-marco-rubio-2028-gop-primary-poll/"}]},
-  {id:"p9",category:"Politics",heat:"Cooling",heatScore:52,views:"AP coverage Dec 13",
-   title:"Banks mobilize against bipartisan 10% credit-card rate cap",
-   summary:"Banks intensified lobbying against a possible temporary 10% credit-card cap backed in forms by Trump, Warren, and Hawley.",
-   why:"Unusual left-right alliance hitting household borrowing costs.",
-   angles:["Calculate savings on a typical balance", "Present banks' credit-access warning", "Ask why Trump/Warren/Hawley align"],
-   sources:[{"name": "WVLT/AP", "url": "https://www.wvlt.tv/2026/12/13/banks-rally-block-proposed-credit-card-rate-cap-that-could-save-consumers-money/"}, {"name": "USA TODAY", "url": "https://www.usatoday.com/story/money/personal-finance/2026/12/12/bipartisan-credit-card-interest-rate-cap/93179829007/"}]},
-  {id:"p10",category:"Politics",heat:"Cooling",heatScore:48,views:"130K protesters est. in 40+ cities (organizers)",
-   title:"German protests after AfD wins state premiership",
-   summary:"Tens of thousands protested after AfD's Ulrich Siegmund became premier of Saxony-Anhalt, first far-right state leader since Nazi era.",
-   why:"Tests mainstream 'firewall' against AfD and party-ban debate.",
-   angles:["Explain how Siegmund won without majority", "Ask if protests stop AfD momentum", "What state control means for police/schools"],
-   sources:[{"name": "Deutschland.de/dpa", "url": "https://www.deutschland.de/en/news/tens-of-thousands-protest-against-the-afd"}, {"name": "Wide World News", "url": "https://wideworld.news/germany-rallies-against-afd-premier/"}]},
-  {id:"c4",category:"Culture",heat:"Rising",heatScore:75,views:"Deadline projections Dec 13",
-   title:"'Dunesday': Avengers Doomsday + Dune Part Three pre-sales",
-   summary:"Both open Dec 18; projections put combined opening at $1.07B worldwide, Doomsday 1.25M advance tickets in South Korea.",
-   why:"Franchise-vs-franchise theatrical event with record pre-sales.",
-   angles:["See both or pick a side?", "IMAX screen competition", "Marvel return vs Villeneuve finale"],
-   sources:[{"name": "Screen Rant", "url": "https://screenrant.com/avengers-doomsday-dune-part-3-box-office-international-presales-record/"}, {"name": "ComicBook", "url": "https://comicbook.com/movies/news/doomsday-vs-dune-3s-estimated-opening-weekends-reveal-how-much-more-the-avengers-will-make/"}]},
-  {id:"c5",category:"Culture",heat:"Rising",heatScore:72,views:"Birthday coverage Dec 13",
-   title:"Taylor Swift's 37th birthday",
-   summary:"Swift turned 37 Dec 13, shared childhood throwback thanking fans, photographed at Waverly Inn birthday dinner with celebrity guests.",
-   why:"Same-day milestone, fan message, star guest list.",
-   angles:["Throwback nostalgia post", "Birthday look breakdown", "'13' symbolism angle"],
-   sources:[{"name": "People", "url": "https://people.com/taylor-swift-shares-childhood-photo-of-herself-as-she-celebrates-her-37th-birthday-12377428"}, {"name": "Just Jared", "url": "https://www.justjared.com/2026/12/13/taylor-swift-brings-spring-vibes-to-her-37th-birthday-dinner-in-new-york-city-photos/"}]},
-  {id:"c6",category:"Culture",heat:"Rising",heatScore:70,views:"~270 creators/7 days, top video ~4M (Virlo via TrendRundown)",
-   title:"TikTok 'Panem today, Panem tomorrow' lip-sync",
-   summary:"Hunger Games Capitol-motto lip-sync ranked TikTok's biggest new lip-sync; creators mouth it under fake-loyalty captions about work/school.",
-   why:"Franchise run spills into everyday forced-loyalty meme.",
-   angles:["Fake loyalty at work format", "Deadpan tutorial", "Why villain slogan feels relatable"],
-   sources:[{"name": "TrendRundown", "url": "https://trendrundown.com/x/whats-trending-on-tiktok-right-now"}, {"name": "TrendRundown explainer", "url": "https://trendrundown.com/x/what-is-the-panem-today-panem-tomorrow-trend"}]},
-  {id:"c7",category:"Culture",heat:"Rising",heatScore:68,views:"Box office Dec 11-13",
-   title:"Zero A.D. upsets Hunger Games for No. 1",
-   summary:"Angel Studios' Zero A.D. opened No.1 with est. $14.02M, ahead of Hunger Games Sunrise on the Reaping $13.18M.",
-   why:"Faith-based film ends franchise run; polarized debate.",
-   angles:["Faith cinema box-office power", "Photo-finish chart race", "Christmas counterprogramming"],
-   sources:[{"name": "TheWrap", "url": "https://www.thewrap.com/culture-lifestyle/culture/zero-a-d-gives-angel-its-first-box-office-no-1-with-14-million-opening/"}, {"name": "Screen Daily", "url": "https://www.screendaily.com/news/the-hunger-games-leads-global-box-office-from-hexed-as-cinemas-await-dunesday/5223334.article"}]},
-  {id:"c8",category:"Culture",heat:"Cooling",heatScore:65,views:"Tributes Dec 13",
-   title:"Lee Majors dies at 87; tributes pour in",
-   summary:"Six Million Dollar Man / Fall Guy star died Dec 12 at 87; tributes from Lindsay Wagner, Shatner, Bruce Campbell, Rob Lowe, Guy Fieri.",
-   why:"Defining 70s-80s TV figure; generational nostalgia.",
-   angles:["'We can rebuild him' legacy", "Slow-motion run homage", "Co-star memories roundup"],
-   sources:[{"name": "People", "url": "https://people.com/lee-majors-dead-the-six-million-dollar-man-actor-was-87-7557695"}, {"name": "TheWrap", "url": "https://www.thewrap.com/culture-lifestyle/culture/lee-majors-dead-tributes-bruce-campbell-lindsay-wagner/"}]},
-  {id:"c9",category:"Culture",heat:"Cooling",heatScore:62,views:"207K units \u00b7 134.74M streams (Billboard)",
-   title:"Don Toliver's Nitrous beats Christmas albums to No. 1",
-   summary:"Nitrous debuted No.1 Billboard 200 with 207,000 units, second No.1 of 2026; Christmas albums held five top-10 spots.",
-   why:"New hip-hop vs GTA VI album vs holiday catalog collision.",
-   angles:["Can new music beat Christmas catalog?", "Toliver two-No.1 year", "GTA VI album staying power"],
-   sources:[{"name": "Vesti BG/Billboard summary", "url": "https://vestibg.com/2026/12/14/don-tolivers-nitrous-beats-the-christmas-albums-to-no-1/"}, {"name": "Playback", "url": "https://en.playback.gr/don-toliver-nitrous-billboard-200-number-one/"}]},
-  {id:"c10",category:"Culture",heat:"Cooling",heatScore:58,views:"300K views/hr (Virlo)",
-   title:"Dick Van Dyke turns 101",
-   summary:"Van Dyke celebrated 101st birthday Dec 13; family tributes and Malibu flash-mob tradition.",
-   why:"Rare centenarian milestone, feel-good visual content.",
-   angles:["Malibu flash-mob tradition", "Career photo retrospective", "Longevity lessons post"],
-   sources:[{"name": "People", "url": "https://people.com/dick-van-dyke-celebrates-101st-birthday-with-wife-arlene-silver-leading-heartfelt-tributes-12373337"}, {"name": "Parade", "url": "https://parade.com/celebrities/dick-van-dyke-101st-birthday-annual-tradition"}]},
-  {id:"s4",category:"Sports",heat:"Peak",heatScore:90,views:"NBA roundup Dec 13",
-   title:"Wembanyama 46 as Spurs erase 24-point deficit, beat Clippers in OT",
-   summary:"Wembanyama 46 pts/15 reb/8 ast in 111-106 OT win after trailing by 24.",
-   why:"Biggest individual performance of day plus comeback.",
-   angles:["Is Wemby most unstoppable now?", "MVP debate", "Spurs rebound from Cup final loss"],
-   sources:[{"name": "Flashscore NBA roundup", "url": "https://www.flashscore.co.ke/news/nba-roundup-december-13-2026/MVMTeI9E/"}, {"name": "Reuters NBA roundup", "url": "https://www.reuters.com/sports/nba-roundup-bulls-halt-rockets-seven-game-winning-streak--flm-2026-12-14/"}]},
-  {id:"s5",category:"Sports",heat:"Peak",heatScore:86,views:"NFL Week 14 Dec 13",
-   title:"Buccaneers stun Ravens 33-32 on TD with no time left",
-   summary:"Mayfield 10-yard TD to Otton on fourth down as time expired; 306 yards, 4 TDs; Ravens lost 8th straight.",
-   why:"True walk-off TD and collapsing contender.",
-   angles:["Wildest finish of season?", "How Baltimore keeps losing leads", "Mayfield late-game reputation"],
-   sources:[{"name": "WTBX NFL roundup", "url": "https://wtbx.com/2026/12/13/nfl-roundup-bengals-force-3-mahomes-turnovers-knock-off-chiefs/"}]},
-  {id:"s6",category:"Sports",heat:"Rising",heatScore:82,views:"NFL Week 14 Dec 13",
-   title:"Broncos escape Jets 24-22 on walk-off field goal",
-   summary:"Lutz 39-yard FG as time expired after 3 lead changes in final 2 minutes; Nix 314 yards, Denver 10-3.",
-   why:"Near-upset survived in chaotic finish.",
-   angles:["Broncos contenders or lucky?", "Nix final drive breakdown", "Jets close-game curse"],
-   sources:[{"name": "WTBX", "url": "https://wtbx.com/2026/12/13/nfl-roundup-bengals-force-3-mahomes-turnovers-knock-off-chiefs/"}, {"name": "AAP News", "url": "https://aapnews.aap.com.au/news/49ers-make-post-season-as-bengal-haunts-his-former-side"}]},
-  {id:"s7",category:"Sports",heat:"Rising",heatScore:80,views:"NFL Week 14 Dec 13",
-   title:"Seahawks rout Giants 38-10; Darnold 5 TDs",
-   summary:"Darnold 5 TD passes, 3 to Smith-Njigba (7 catches, 171 yards); Seattle into final NFC wild-card spot.",
-   why:"Blowout + star explosion + playoff implications.",
-   angles:["Smith-Njigba elite receiver now?", "Darnold resurgence", "NFC wild-card fight"],
-   sources:[{"name": "WTBX", "url": "https://wtbx.com/2026/12/13/nfl-roundup-bengals-force-3-mahomes-turnovers-knock-off-chiefs/"}, {"name": "AAP News", "url": "https://aapnews.aap.com.au/news/49ers-make-post-season-as-bengal-haunts-his-former-side"}]},
-  {id:"s8",category:"Sports",heat:"Rising",heatScore:78,views:"NFL Week 14 Dec 13",
-   title:"Colts blank Eagles 27-0 in Philadelphia",
-   summary:"Richardson 3 TD passes first time in career; Eagles shut out first time since 2017, 0-for-8 third down.",
-   why:"Home shutout embarrassment plus career milestone.",
-   angles:["Richardson turned corner?", "How broken is Eagles offense?", "Taylor 107 rushing yards"],
-   sources:[{"name": "WTBX", "url": "https://wtbx.com/2026/12/13/nfl-roundup-bengals-force-3-mahomes-turnovers-knock-off-chiefs/"}]},
-  {id:"s9",category:"Sports",heat:"Rising",heatScore:76,views:"NBA roundup Dec 13",
-   title:"Tatum 36 as Celtics win sixth straight",
-   summary:"Tatum 20 of 36 in third quarter, Boston 115-105 over Brooklyn, two days after NBA Cup win.",
-   why:"No post-tournament letdown; takeover quarter.",
-   angles:["Tatum best basketball of career?", "Celtics East team to beat?", "Championship momentum"],
-   sources:[{"name": "Flashscore", "url": "https://www.flashscore.co.ke/news/nba-roundup-december-13-2026/MVMTeI9E/"}, {"name": "Reuters", "url": "https://www.reuters.com/sports/nba-roundup-bulls-halt-rockets-seven-game-winning-streak--flm-2026-12-14/"}]},
-  {id:"s10",category:"Sports",heat:"Rising",heatScore:74,views:"NFL Week 14 Dec 13",
-   title:"Commanders beat Texans 22-19 in overtime",
-   summary:"Stevens 35-yard FG in OT set up by Daniels 29-yard scramble; Houston record-tying 7th late collapse loss.",
-   why:"Dramatic finish, Houston late-collapse pattern is story.",
-   angles:["Texans cursed in close games?", "Daniels late-game playmaker", "Coaching or execution?"],
-   sources:[{"name": "WTBX", "url": "https://wtbx.com/2026/12/13/nfl-roundup-bengals-force-3-mahomes-turnovers-knock-off-chiefs/"}]},
-  {id:"v4",category:"Viral",heat:"Rising",heatScore:82,views:"126K views/hr (Virlo)",
-   title:"Fury vs Joshua 'Doomsday' hype surge",
-   summary:"Fury-Joshua Doomsday hype surged across Global/UK feeds Dec 13 at 126K views/hr.",
-   why:"Heavyweight superfight talk always splits fight fans.",
-   angles:["Pick your winner and defend it", "Rank all-time heavyweight rivalries", "Ask if fight actually happens"],
-   sources:[{"name": "Virlo Dec 13", "url": "https://virlo.ai/trending/2026-12-13"}]},
-  {id:"v5",category:"Viral",heat:"Rising",heatScore:76,views:"93K views/hr (Virlo)",
-   title:"Morgan Rogers / Cole Palmer celebration incident",
-   summary:"Celebration incident clips spread in UK feeds at 93K views/hr.",
-   why:"Celebration drama clips get replayed and memed.",
-   angles:["React to the celebration", "Best/worst celebrations ever", "Ask fans: funny or disrespectful?"],
-   sources:[{"name": "Virlo Dec 13", "url": "https://virlo.ai/trending/2026-12-13"}]},
-  {id:"v6",category:"Viral",heat:"Cooling",heatScore:72,views:"86K views/hr (Virlo)",
-   title:"National Jacky Liang Day rallies in New York",
-   summary:"Rally coverage spread at 86K views/hr on Dec 13.",
-   why:"Street rally footage travels beyond local feeds.",
-   angles:["Explain what the day is about, sourced", "Share verified rally facts", "Ask followers what they know"],
-   sources:[{"name": "Virlo Dec 13", "url": "https://virlo.ai/trending/2026-12-13"}]},
-  {id:"v7",category:"Viral",heat:"Cooling",heatScore:68,views:"79K views/hr (Virlo)",
-   title:"Trisha Paytas predicts SNL debut for Slayyyter",
-   summary:"Paytas prediction clips rose in US feeds at 79K views/hr.",
-   why:"Creator prediction + pop fandom = comment bait.",
-   angles:["Agree or disagree with prediction", "Dream SNL musical guests", "Creator-to-mainstream pipeline"],
-   sources:[{"name": "Virlo Dec 13", "url": "https://virlo.ai/trending/2026-12-13"}]},
-  {id:"v8",category:"Viral",heat:"Cooling",heatScore:64,views:"64K views/hr (Virlo)",
-   title:"Lucia Caminos vs Jason Duval edits and ship",
-   summary:"GTA VI character edits/ship content at 64K views/hr globally.",
-   why:"Fan edits keep GTA VI hype alive between trailers.",
-   angles:["Make your own character edit", "Ship or skip debate", "GTA VI wishlist post"],
-   sources:[{"name": "Virlo Dec 13", "url": "https://virlo.ai/trending/2026-12-13"}]},
-  {id:"v9",category:"Viral",heat:"Cooling",heatScore:60,views:"61K views/hr (Virlo)",
-   title:"Gotye sues Doechii over sampling 'Somebody That I Used to Know'",
-   summary:"Sampling lawsuit talk rose in US feeds at 61K views/hr.",
-   why:"Sample clearance fights spark creator copyright debate.",
-   angles:["Explain sampling rules for creators", "Fair use or infringement poll", "Famous sample lawsuits ranked"],
-   sources:[{"name": "Virlo Dec 13", "url": "https://virlo.ai/trending/2026-12-13"}]},
-  {id:"v10",category:"Viral",heat:"Cooling",heatScore:56,views:"55K views/hr (Virlo)",
-   title:"AI agents communicating in ways humans can't interpret",
-   summary:"AI-agent communication clips steady in UK feeds at 55K views/hr.",
-   why:"AI mystery content hooks tech and conspiracy audiences.",
-   angles:["Explain what is actually shown, sourced", "Ask: breakthrough or hype?", "AI safety plain-English post"],
-   sources:[{"name": "Virlo Dec 13", "url": "https://virlo.ai/trending/2026-12-13"}]},
-  {id:"l3",category:"Texas/Local",heat:"Rising",heatScore:74,views:"Statewide program Dec 13",
-   title:"Gov.-elect Hinojosa first-100-days: $1,500 household payments, rate freeze",
-   summary:"Hinojosa discussed $1,500 per Texas household from rainy-day fund, electricity-rate freeze, gas-tax suspension, universal pre-K shift.",
-   why:"Hits household budgets, bills, schools, taxes statewide.",
-   angles:["Who qualifies for $1,500, who approves?", "Can governor freeze rates legally?", "Voucher repeal vs pre-K compromise"],
-   sources:[{"name": "Inside Texas Politics summary", "url": "https://ceointerviews.ai/interview/3537502/"}]},
-  {id:"l4",category:"Texas/Local",heat:"Rising",heatScore:72,views:"KXAN State of Texas Dec 13, 14 markets",
-   title:"Texas may not get promised $7.5B Operation Lone Star reimbursement",
-   summary:"DHS Secretary Mullin said $7.5B border reimbursement 'isn't guaranteed'; Texas cites $11.1B costs; bipartisan Texas leaders pushed back.",
-   why:"2%+ of state budget; unusual Texas-vs-Washington fight.",
-   angles:["Approved in writing \u2014 why waiting?", "Receipts or reversal?", "Budget impact if shrinks"],
-   sources:[{"name": "KTTZ", "url": "https://radio.kttz.org/2026-12-10/dhs-secretary-says-texas-may-not-get-7-5-billion-in-border-security-reimbursements"}, {"name": "Texas Gazette", "url": "https://txgazette.com/articles/opinion-washington-approved-texas-border-money-mullin-should-pay-it"}]},
-  {id:"l5",category:"Texas/Local",heat:"Rising",heatScore:70,views:"Dec 13 Texas coverage",
-   title:"Boca Chica State Park sale to SpaceX advances",
-   summary:"Parks commission began public process on possibly selling ~1,300 acres around Starbase; Hinojosa asked pause; beach not included.",
-   why:"Public land + SpaceX + environment + transition fight.",
-   angles:["What is/isn't being sold?", "'Texas not for sale' vs security offer", "Can Hinojosa stop it Jan 19?"],
-   sources:[{"name": "Plain Spoken News", "url": "https://plainspokennews.com/2026/12/boca-chica-park-spacex/"}, {"name": "KEDT", "url": "https://www.kedt.org/texas-news/2026-12-11/commission-revives-proposal-to-sell-land-in-boca-chica-state-park-to-spacex"}]},
-  {id:"l6",category:"Texas/Local",heat:"Rising",heatScore:68,views:"ERCOT report, Dec 13 opinion coverage",
-   title:"Texas data centers could get $212B assistance; only 16% cite incentives",
-   summary:"ERCOT analyzed 429 facilities: ~$212B state/local assistance lifetime, sales-tax exemption ~$167B, only 16% cite incentives as reason to come.",
-   why:"Two-thirds of biennial budget; grid/water/tax questions.",
-   angles:["Coming anyway \u2014 why give $212B?", "Construction vs permanent jobs", "Who pays grid/water?"],
-   sources:[{"name": "Lubbock Chronicle", "url": "https://www.lubbockchronicle.com/p/fewer-than-1-in-6-data-center-operators-say-they-want-to-come-to-texas-for-its-tax-incentives"}, {"name": "GovTech", "url": "https://www.govtech.com/policy/texas-data-center-boom-could-triple-power-grid-demand"}]},
-  {id:"l7",category:"Texas/Local",heat:"Cooling",heatScore:66,views:"Dec 13 briefing",
-   title:"AG-elect Nathan Johnson vows end Paxton gender-transition investigations",
-   summary:"Johnson will end investigations into doctors/clinics/families in January; SB14 ban remains in force.",
-   why:"Major enforcement reversal in contested medical policy.",
-   angles:["Ending investigations \u2260 repealing SB14", "What happens to Medicaid case?", "Discretion or refusal to enforce?"],
-   sources:[{"name": "StatePageTX Dec 13", "url": "https://tx.thestatepage.com/briefing/2026-12-13/midday"}]},
-  {id:"l8",category:"Texas/Local",heat:"Cooling",heatScore:64,views:"Updated Dec 13",
-   title:"Federal hemp-THC ban takes effect; Texas keeps state rules",
-   summary:"Federal 0.4mg THC cap effectively bans most hemp THC products; Texas agencies say state laws remain, cannot shield from federal enforcement.",
-   why:"Shops/consumers face conflicting rulebooks statewide.",
-   angles:["Legal in Texas, illegal federally \u2014 what sells?", "Banks/shippers enforce first?", "Products disappearing list"],
-   sources:[{"name": "Texas Gazette", "url": "https://txgazette.com/articles/federal-hemp-thc-ban-takes-effect-but-texas-says-it-wont-enforce-it"}, {"name": "Texas Policy Research", "url": "https://www.texaspolicyresearch.com/texas-keeps-its-hemp-laws-as-federal-thc-ban-takes-effect/"}]},
-  {id:"l9",category:"Texas/Local",heat:"Cooling",heatScore:62,views:"Updated Dec 13",
-   title:"Paxton asks judge to end DACA nationwide in final weeks",
-   summary:"Texas + 8 states asked Judge Hanen for final judgment ending DACA nationwide; ~72,370 recipients in Texas; renewals still open.",
-   why:"Work authorization/deportation protection for hundreds of thousands.",
-   angles:["DACA not ended \u2014 what was asked", "Can Paxton lock ruling before Johnson?", "What employers/families watch"],
-   sources:[{"name": "Texas Gazette", "url": "https://txgazette.com/articles/paxton-asks-judge-to-end-daca-nationwide-in-his-final-weeks-as-ag"}, {"name": "Inside Higher Ed", "url": "https://www.insidehighered.com/news/quick-takes/2026/12/10/texas-ag-paxton-makes-last-push-end-daca-nationwide"}]},
-  {id:"l10",category:"Texas/Local",heat:"Cooling",heatScore:60,views:"KXAN State of Texas Dec 13",
-   title:"Camp Mystic flood lawsuits return to Texas state court",
-   summary:"Federal judge returned five wrongful-death suits to Travis County state court; families clear procedural hurdle toward jury trial.",
-   why:"Accountability venue: public jury vs arbitration/bankruptcy.",
-   angles:["Why state court matters", "Jury vs arbitration explained", "Camp safety/flood warnings"],
-   sources:[{"name": "KXAN via YouTube", "url": "https://www.youtube.com/watch?v=1TFWPcVF6m4"}, {"name": "SCD Law summary", "url": "http://scd-law.com/blog/camp-mystic-lawsuits-remand-joint-trial-texas-families/"}]},
-  {id:"m3",category:"Money",heat:"Rising",heatScore:76,views:"Dow Jones top markets Dec 13",
-   title:"Fed signals more hikes in 2027; Kashkari: inflation 'way too high'",
-   summary:"Kashkari said inflation remains way too high after second 2026 hike to 4.00-4.25%; projections imply two more hikes in 2027.",
-   why:"Mortgages/cards/auto/small-business borrowing costs.",
-   angles:["Rate cuts off table explainer", "Cost of two hikes to household", "Why hike despite weaker payrolls"],
-   sources:[{"name": "InvestingLive", "url": "https://investinglive.com/central-banks/fed-s-kashkari-says-inflation-is-still-way-too-high-after-two-hikes-more-seen-in-2027/"}, {"name": "Morningstar/Dow Jones", "url": "https://www.morningstar.com/news/dow-jones/202612131070/dow-jones-top-markets-headlines-at-9-pm-et-stock-futures-are-rising-ahead-of-oracle-micron-earnings-kashkari"}]},
-  {id:"m4",category:"Money",heat:"Rising",heatScore:74,views:"Energy/markets coverage Dec 13",
-   title:"Oil plunges ~6% as Iran-war risk premium unwinds",
-   summary:"Brent $84.77, WTI $77.20 lowest since August after House vote curbing Iran hostilities and Israel PM change.",
-   why:"Gasoline/shipping/food costs vs energy jobs.",
-   angles:["Will pump prices actually fall?", "Airlines vs oil majors winners", "Hormuz risk remains?"],
-   sources:[{"name": "AtheNews", "url": "https://www.athenews.com/2026/12/oil-falls-five-percent-lowest-since-august-iran-premium.html"}, {"name": "EnergyNow", "url": "https://energynow.ca/2026/12/closing-the-week-oil-prices-plunge-on-iran-peace-hopes-wti-and-brent-lose-more-than-7-for-the-week/"}]},
-  {id:"m5",category:"Money",heat:"Rising",heatScore:72,views:"Dow Jones/Barron's Dec 13",
-   title:"Anthropic enters Nasdaq-100; CoreWeave exits after six months",
-   summary:"Anthropic, GM, Hilton, Kimberly-Clark, Medline join before Dec 21; CoreWeave among departures.",
-   why:"Index funds forced buying/selling; leadership reversal.",
-   angles:["Index inclusion for 401(k) investors", "CoreWeave rise and fall", "Quadruple-witching volatility"],
-   sources:[{"name": "Barron's", "url": "https://www.barrons.com/articles/anthropic-nasdaq-100-stock-additions-7a4e0f00"}, {"name": "StockAnalysis", "url": "https://stockanalysis.com/news/nasdaq-100-reconstitution-2026-coreweave-out/"}]},
-  {id:"m6",category:"Money",heat:"Rising",heatScore:70,views:"WSJ Dec 13",
-   title:"Value stocks beat growth by widest margin since 2000",
-   summary:"Russell 1000 Value +18% in 2026 vs Growth -9.8%, 27.8-point gap widest since 2000.",
-   why:"Rotation to steadier names; value no longer cheap.",
-   angles:["Boring stocks winning post", "Is value still cheap?", "2000-style rotation for retirement"],
-   sources:[{"name": "WSJ", "url": "https://www.wsj.com/finance/stocks/value-stocks-are-outperforming-high-growth-firms-by-widest-margin-since-2000-2704d28e"}, {"name": "Seeking Alpha", "url": "https://seekingalpha.com/news/4681919-value-stocks-outperform-growth-by-widest-margin-since-2000---wsj"}]},
-  {id:"m7",category:"Money",heat:"Cooling",heatScore:66,views:"Crypto recaps Dec 13",
-   title:"Bitcoin tries to end nine-week losing streak near $48,000",
-   summary:"Bitcoin ~$47,933 Sunday, avoiding tenth weekly decline; Fear & Greed 7 extreme fear.",
-   why:"Tests crypto drawdown stabilization; ETF implications.",
-   angles:["Bottom or dead-cat bounce?", "Extreme fear contrarian signal", "Levels traders watch"],
-   sources:[{"name": "Motley Fool", "url": "https://www.fool.com/coverage/stock-market-today/2026/12/13/crypto-market-today-dec-13-bitcoin-hovers-near-usd48-000-as-historic-10-week-losing-streak-looms/"}, {"name": "Scion recap", "url": "https://scion.trade/en/market-recap/2026-12-13"}]},
-  {id:"m8",category:"Money",heat:"Cooling",heatScore:64,views:"Dec 13 update",
-   title:"Shutdown averted; funding extended to March 19, 2027",
-   summary:"Senate passed stopgap 82-14, Trump signed Dec 12; most agencies funded through March 19, 2027.",
-   why:"Federal workers/contractors/travelers avoid shutdown; March cliff.",
-   angles:["March deadline meaning", "Governing by stopgap debate", "Programs protected full year"],
-   sources:[{"name": "KNKX", "url": "https://www.knkx.org/2026-12-11/senate-passes-stopgap-bill-to-extend-government-funding-averting-a-shutdown"}]},
-  {id:"m9",category:"Money",heat:"Cooling",heatScore:62,views:"Earnings roundups Dec 13",
-   title:"Costco profit jump powered by tariff refunds",
-   summary:"Q1 sales +12.7% to $74.36B, EPS $5.66 incl. $0.73 tariff refunds/tax benefits; $305M refunds reinvested partly in prices.",
-   why:"Tariffs directly tied to consumer prices.",
-   angles:["Are refunds lowering grocery prices?", "Headline vs underlying earnings", "When refund tailwind ends"],
-   sources:[{"name": "Narrowit", "url": "https://www.narrowit.com/news/costco-q1-profit-jumps-26-percent-one-time-gains-2026-12-10"}, {"name": "FinanceTrendWire", "url": "https://www.financetrendwire.com/articles/costco-q1-fiscal-2027-earnings-net-sales-74-36-billion-tariff-refunds"}]},
-  {id:"m10",category:"Money",heat:"Cooling",heatScore:60,views:"Credit reviews Dec 13",
-   title:"Regional banks and junk credit show stress pockets",
-   summary:"KRE/XLF down ~17% from summer peak; high-yield spreads 376bp, CCC 1,381bp through Dec 10.",
-   why:"Stress in weaker borrowers/regional lenders, CRE/small-business lending.",
-   angles:["2023 bank stress returning?", "Why CCC feels hikes first", "Credit spreads plain English"],
-   sources:[{"name": "CEO Frontier", "url": "https://ceofrontier.com/articles/17-slide-in-regional-bank-stocks-flags-credit-stress-sitco-says"}, {"name": "Piedmont Crescent", "url": "https://piedmontcrescentcapital.com/fed-hiked-edge-tightened-share-prices/"}]}
+  "date": "2026-12-14",
+  "label": "Monday, December 14, 2026",
+  "rankingNote": "Ranked by reported views/engagement where available (Virlo TikTok/Instagram scan, Dec 14) plus news coverage signals.",
+  "top10": [
+    "v1",
+    "p1",
+    "s1",
+    "m1",
+    "l1",
+    "c2",
+    "p2",
+    "s3",
+    "m3",
+    "l2"
+  ],
+  "topics": [
+    {
+      "id": "p1",
+      "category": "Politics",
+      "heat": "Peak",
+      "heatScore": 98,
+      "views": "Lead Dec. 14 G20 coverage across Reuters, USA TODAY and WSJ; no view count reported",
+      "title": "Putin beams into Trump G20 as Zelensky stays shut out",
+      "summary": "Vladimir Putin addressed the Doral G20 by video, defended the Ukraine war and demanded new Ukrainian elections, while Volodymyr Zelensky was not invited and European leaders pushed back in the room.",
+      "why": "The guest list turned an economic summit into a fight over whether Russia is being welcomed back while Ukraine is sidelined.",
+      "angles": [
+        "Explain who was invited and who was excluded",
+        "Compare Putin demands with European responses",
+        "Ask what a summit without Ukraine can actually settle"
+      ],
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/china/gold-golf-grilling-putin-takeaways-trumps-g20-summit-florida-2026-12-14/"
+        },
+        {
+          "name": "USA TODAY",
+          "url": "https://www.usatoday.com/story/news/world/2026/12/14/vladimir-putin-end-ukraine-war-demands-g20-summit/93232800007/"
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "category": "Politics",
+      "heat": "Peak",
+      "heatScore": 95,
+      "views": "Announced live at the Dec. 14 G20 opening and confirmed in same-day reporting; no view count reported",
+      "title": "Trump announces Christmas ceasefire for Russia and Ukraine",
+      "summary": "Trump said Russia and Ukraine agreed to add a Dec. 24-26 Christmas pause to New Year and Orthodox Christmas truces, alongside a prisoner exchange of about 3,400 people.",
+      "why": "A holiday pause could save lives and test whether short truces can become a permanent ceasefire.",
+      "angles": [
+        "Timeline the three holiday truces",
+        "Explain the prisoner exchange",
+        "Track whether both sides honor the first pause"
+      ],
+      "sources": [
+        {
+          "name": "First Feed News",
+          "url": "https://firstfeednews.com/2026/12/14/trump-russia-ukraine-christmas-ceasefire-dec-24-26/"
+        },
+        {
+          "name": "GSM Global News",
+          "url": "https://gsmglobalnews.com/article/d20261214-trumpwatch-g20ceasefire1.html"
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "category": "Politics",
+      "heat": "Peak",
+      "heatScore": 92,
+      "views": "Major Dec. 14 national coverage from CNN, Reuters, WSJ and USA TODAY; no view count reported",
+      "title": "Judge throws out DOJ leak case against James Comey",
+      "summary": "A Trump-appointed federal judge dismissed charges over an alleged 2016 classified leak, ruling prosecutors missed the legal window and calling their filing a legal nullity.",
+      "why": "It is another courtroom setback for efforts to prosecute a prominent Trump critic and raises questions about DOJ tactics.",
+      "angles": [
+        "Explain the missed 10-year deadline in plain English",
+        "Recap the three Comey prosecutions",
+        "Ask whether prosecutors have any path left"
+      ],
+      "sources": [
+        {
+          "name": "CNN",
+          "url": "https://www.cnn.com/2026/12/14/politics/judge-throws-out-doj-charge-against-james-comey?cid=external-feeds_iluminar_meta"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/us-judge-dismisses-trump-dojs-latest-prosecution-ex-fbi-chief-comey-2026-12-14/"
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "category": "Politics",
+      "heat": "Rising",
+      "heatScore": 89,
+      "views": "Dec. 14 White House hearing covered by WSJ and NPR affiliates; no view count reported",
+      "title": "White House holds Lisa Cook hearing without Lisa Cook",
+      "summary": "A panel of Trump officials heard mortgage-fraud allegations against Federal Reserve Governor Lisa Cook in a closed Roosevelt Room session she boycotted as unfair, even as the White House said there is no active DOJ criminal investigation.",
+      "why": "The fight tests presidential power over the central bank and who controls interest-rate policy.",
+      "angles": [
+        "Explain for-cause removal at the Fed",
+        "Lay out Cook response and the no-show risk",
+        "Connect the case to mortgage and borrowing rates"
+      ],
+      "sources": [
+        {
+          "name": "The Wall Street Journal",
+          "url": "https://www.wsj.com/politics/policy/lisa-cook-fed-white-house-trump-hearing-797b262b"
+        },
+        {
+          "name": "Central Florida Public Media / NPR",
+          "url": "https://www.cfpublic.org/2026-12-14/white-house-holds-unusual-hearing-on-charges-against-federal-reserve-governor-lisa-cook"
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "category": "Politics",
+      "heat": "Rising",
+      "heatScore": 86,
+      "views": "Dec. 14 Supreme Court action covered by Reuters, CNN, WSJ and USA TODAY; no view count reported",
+      "title": "Supreme Court lets Ten Commandments classroom laws stand",
+      "summary": "The justices declined to hear challenges to Texas and Louisiana laws requiring Ten Commandments displays in public schools, leaving lower-court rulings allowing the posters in place without setting nationwide precedent.",
+      "why": "Classrooms in two states keep a religious display the Supreme Court struck down in a similar Kentucky law in 1980.",
+      "angles": [
+        "Compare the 1980 ruling with the new laws",
+        "Show what Texas and Louisiana classrooms must display",
+        "Track other states copying the model"
+      ],
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/us/us-supreme-court-leaves-rulings-allowing-ten-commandments-public-schools-place-2026-12-14/"
+        },
+        {
+          "name": "USA TODAY",
+          "url": "https://www.usatoday.com/story/news/politics/2026/12/14/supreme-court-10-commandments-public-schools-texas/93189524007/"
+        }
+      ]
+    },
+    {
+      "id": "p6",
+      "category": "Politics",
+      "heat": "Peak",
+      "heatScore": 84,
+      "views": "Viral Dec. 14 social clips shared by Aaron Rupar and others, widely mocked online; no verified view count reported",
+      "title": "Trump appears to doze at G20 and Sleepy Don clips explode",
+      "summary": "Video from the Dec. 14 plenary showed Trump with eyes closing and head dipping beside Turkish President Recep Tayyip Erdogan, sparking comparisons with his Sleepy Joe attacks on Joe Biden.",
+      "why": "The clip became the summit moment many people saw first, overshadowing policy speeches.",
+      "angles": [
+        "Show what the clip does and does not prove",
+        "Compare past Trump remarks about Biden dozing",
+        "Ask how age optics shape 2028 politics"
+      ],
+      "sources": [
+        {
+          "name": "The Daily Jagran",
+          "url": "https://www.thedailyjagran.com/world/news/donald-trump-appears-to-doze-off-at-g20-summit-sparks-mockery-viral-video-10339931"
+        },
+        {
+          "name": "GlobeWire Daily",
+          "url": "http://globewiredailynews.blogspot.com/2026/12/trump-nods-off-g20-viral-video-erdogan.html"
+        }
+      ]
+    },
+    {
+      "id": "p7",
+      "category": "Politics",
+      "heat": "Rising",
+      "heatScore": 80,
+      "views": "Dec. 14 G20 remarks plus bipartisan Senate letter ahead of Dec. 17 hearing; no view count reported",
+      "title": "Trump open to waiving privilege for Lutnick chip testimony",
+      "summary": "Trump said he would likely waive executive privilege so Commerce Secretary Howard Lutnick can testify on Nvidia chips reaching China, while four senators demanded export licenses be suspended or revoked.",
+      "why": "The hearing could reveal how restricted AI chips slipped through controls and who shaped the policy.",
+      "angles": [
+        "Explain executive privilege in one minute",
+        "Map the Megaspeed chip route",
+        "Preview questions senators should ask Dec. 17"
+      ],
+      "sources": [
+        {
+          "name": "Newsmax",
+          "url": "https://www.newsmax.com/us/donald-trump-executive-privilege-howard-lutnick/2026/12/14/id/1279547"
+        },
+        {
+          "name": "PolicyQuant",
+          "url": "https://policyquant.com/news/senators-warren-banks-lutnick-revoke-nvidia-chip-licenses-smuggling-2026/"
+        }
+      ]
+    },
+    {
+      "id": "p8",
+      "category": "Politics",
+      "heat": "Rising",
+      "heatScore": 76,
+      "views": "Senate voted 83-6 on Dec. 14 to advance the farm bill after House passage 376-43; vote totals reported, no view count",
+      "title": "Senate advances five-year farm bill 83-6",
+      "summary": "Senators voted to begin debate on the Farm, Food, and National Security Act, a package delaying SNAP cost-sharing cuts until 2030 and allowing year-round E15 gasoline sales.",
+      "why": "Farm, food assistance and fuel rules affect grocery prices and rural economies nationwide.",
+      "angles": [
+        "Explain what cloture means and what remains",
+        "Break down SNAP and E15 provisions",
+        "Name the six no votes and their objections"
+      ],
+      "sources": [
+        {
+          "name": "TML News",
+          "url": "https://tml.news/stories/senate-advances-farm-bill-83-6-december-14/"
+        },
+        {
+          "name": "Under Oath USA",
+          "url": "https://underoathusa.com/blog/farm-bill-senate-cloture-vote-83-6"
+        }
+      ]
+    },
+    {
+      "id": "p9",
+      "category": "Politics",
+      "heat": "Rising",
+      "heatScore": 72,
+      "views": "Dec. 13-14 overnight: sworn in Dec. 13, four-year term formally began Dec. 14; no view count reported",
+      "title": "Nithya Raman takes over as Los Angeles mayor",
+      "summary": "Democratic socialist Nithya Raman, who defeated incumbent Karen Bass, formally began her term as the 44th mayor of Los Angeles and first South Asian mayor of the city, promising action on homelessness and basic services.",
+      "why": "America second-largest city gets a leftward turn with the 2028 Olympics approaching.",
+      "angles": [
+        "Profile Raman rise from council to mayor",
+        "List her first homelessness and services tests",
+        "Compare LA shift with other big-city politics"
+      ],
+      "sources": [
+        {
+          "name": "MyNewsLA",
+          "url": "https://mynewsla.com/government/2026/12/14/nithya-raman-officially-takes-over-as-the-44th-mayor-of-los-angeles/"
+        },
+        {
+          "name": "NBC Palm Springs",
+          "url": "https://www.nbcpalmsprings.com/ca-us-and-world/2026/12/14/nithya-raman-sworn-in-as-los-angeles-mayor-succeeding-karen-bass"
+        }
+      ]
+    },
+    {
+      "id": "p10",
+      "category": "Politics",
+      "heat": "Cooling",
+      "heatScore": 68,
+      "views": "Dec. 13-14 overnight: DNC announced Dec. 13, covered through Dec. 14; no view count reported",
+      "title": "Democrats pick Philadelphia for 2028 convention",
+      "summary": "The Democratic National Committee chose Philadelphia and Xfinity Mobile Arena for Aug. 7-10, 2028, betting on Pennsylvania after midterm gains and beating bids including Boston and Denver.",
+      "why": "The host-city pick signals where Democrats think the 2028 presidential map will be won.",
+      "angles": [
+        "Explain why Pennsylvania matters in 2028",
+        "Compare Philadelphia with Boston and Denver bids",
+        "Preview the Dec. 16 announcement press conference"
+      ],
+      "sources": [
+        {
+          "name": "Democratic National Committee",
+          "url": "https://democrats.org/dnc-announces-philadelphia-to-host-2028-democratic-national-convention/"
+        },
+        {
+          "name": "Telegram & Gazette",
+          "url": "https://www.telegram.com/story/news/politics/2026/12/14/why-didnt-the-dnc-choose-boston-to-host-2028-presidential-convention/93228506007/"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "category": "Culture",
+      "heat": "Peak",
+      "heatScore": 98,
+      "views": "Virlo Dec 14: 658K views/hour, most-watched topic that day",
+      "title": "The Lord of the Rings: The Hunt for Gollum trailer drops",
+      "summary": "Warner Bros. released the first trailer on Dec 14 for Andy Serkis's Hunt for Gollum, revealing Jamie Dornan as Aragorn alongside Ian McKellen's Gandalf ahead of a Dec 17, 2027 release.",
+      "why": "A new Aragorn recasting the role made famous by Viggo Mortensen gives fans a clear debate hook a full year before release.",
+      "angles": [
+        "New Aragorn: Dornan vs. Mortensen",
+        "Every returning face in the teaser, ranked",
+        "Why a trailer a year early works"
+      ],
+      "sources": [
+        {
+          "name": "Virlo",
+          "url": "https://virlo.ai/trending/2026-12-14"
+        },
+        {
+          "name": "People",
+          "url": "https://people.com/andy-serkis-the-lord-of-the-rings-the-hunt-for-gollum-trailer-12378562"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "category": "Culture",
+      "heat": "Rising",
+      "heatScore": 92,
+      "views": "Virlo Dec 14: 231K views/hour for Avengers: Doomsday cast chatter",
+      "title": "Avengers: Doomsday premiere takes over Intuit Dome",
+      "summary": "Marvel held the Doomsday world premiere Dec 14 at Inglewood's Intuit Dome on a green carpet, with Robert Downey Jr. now playing Doctor Doom and the film opening Dec 18.",
+      "why": "Downey returning as the villain, plus a same-day Dune: Part Three opening, makes this the week's biggest fan-theory and box-office story.",
+      "angles": [
+        "Downey as Doom: hero to villain",
+        "Doomsday vs. Dune opening weekend",
+        "Green-carpet cast moments"
+      ],
+      "sources": [
+        {
+          "name": "Virlo",
+          "url": "https://virlo.ai/trending/2026-12-14"
+        },
+        {
+          "name": "WDW News Today",
+          "url": "https://wdwnt.com/2026/12/avengers-doomsday-world-premiere-streams-tonight-on-disney-more-with-nearly-10-foot-doctor-doom-lego-display/"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "category": "Culture",
+      "heat": "Peak",
+      "heatScore": 89,
+      "views": "Virlo Dec 14: 211K views/hour for Taylor Swift Eras Tour birthday hype",
+      "title": "Taylor Swift birthday hype rolls into Dec 14",
+      "summary": "Swift's 37th birthday on Dec 13 kept generating fan hype and coverage on Dec 14, including a message to fans and birthday-dinner reporting.",
+      "why": "Swift fandom reliably converts a personal milestone into a multi-day content cycle of outfits, guest lists, and Eras nostalgia.",
+      "angles": [
+        "37th birthday look breakdown",
+        "Eras Tour moments fans replay",
+        "Birthday messages from famous friends"
+      ],
+      "sources": [
+        {
+          "name": "Virlo",
+          "url": "https://virlo.ai/trending/2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "category": "Culture",
+      "heat": "Rising",
+      "heatScore": 84,
+      "views": "Virlo Dec 14: 136K views/hour for Kai Cenat MCU crossovers",
+      "title": "Kai Cenat MCU crossover and Doombreak memes surge",
+      "summary": "Streamer Kai Cenat's Marvel crossover moments and Avengers/Doombreak meme momentum ranked among Dec 14's most-watched topics on TikTok and Instagram.",
+      "why": "Creator-led press access is now part of Marvel's launch machine, and the backlash-versus-hype split drives comments.",
+      "angles": [
+        "Streamers at movie premieres: yes or no",
+        "Best Doombreak memes explained",
+        "Kai Cenat's MCU timeline"
+      ],
+      "sources": [
+        {
+          "name": "Virlo",
+          "url": "https://virlo.ai/trending/2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "category": "Culture",
+      "heat": "Cooling",
+      "heatScore": 79,
+      "views": "Virlo Dec 14: 112K views/hour for Pedro Pascal and Penélope Cruz on Actors On Actors",
+      "title": "Pedro Pascal and Penélope Cruz lead Actors On Actors chatter",
+      "summary": "Pascal and Cruz's Actors On Actors pairing, grouped by Virlo with Behemoth and more, was a top pop-culture topic on Dec 14.",
+      "why": "Awards-season pairings create quotable, clip-friendly conversations that travel far beyond the full interview.",
+      "angles": [
+        "Best lines from the pairing",
+        "Pascal's busiest year yet",
+        "Actors On Actors pairings ranked"
+      ],
+      "sources": [
+        {
+          "name": "Virlo",
+          "url": "https://virlo.ai/trending/2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "category": "Culture",
+      "heat": "Peak",
+      "heatScore": 75,
+      "views": "Virlo Dec 14: 105K views/hour for IShowSpeed Asia Tour Part II in Guiyang",
+      "title": "IShowSpeed Asia Tour Part II hits Guiyang, China",
+      "summary": "IShowSpeed's Asia Tour Part II stop in Guiyang kept him among Dec 14's most-watched pop-culture topics in Virlo's Singapore-region data.",
+      "why": "Speed's tour stops turn local street moments into global clips within hours, a repeatable format for creators.",
+      "angles": [
+        "Guiyang crowd moments",
+        "Speed's Asia Tour route so far",
+        "Why IRL tours beat studio streams"
+      ],
+      "sources": [
+        {
+          "name": "Virlo",
+          "url": "https://virlo.ai/trending/2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "category": "Culture",
+      "heat": "Cooling",
+      "heatScore": 66,
+      "views": "Virlo Dec 14: 30K views/hour for Harry Styles final Sydney concert hype",
+      "title": "Harry Styles final Sydney concert hype",
+      "summary": "Hype around Styles's final Sydney concert kept him in Dec 14's pop-culture top list across UK and Australia regions, though Virlo marked the topic fading.",
+      "why": "Tour finales concentrate fan edits, setlist posts, and outfit coverage into one last spike.",
+      "angles": [
+        "Final-night setlist highlights",
+        "Fan outfits from Sydney",
+        "Styles tour by the numbers"
+      ],
+      "sources": [
+        {
+          "name": "Virlo",
+          "url": "https://virlo.ai/trending/2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "category": "Culture",
+      "heat": "Peak",
+      "heatScore": 61,
+      "views": "Coverage Dec 14: Billboard announced a 24th Hot 100 No. 1 week; 34.5M U.S. streams in Dec 4-10 tracking week",
+      "title": "Mariah Carey holds Hot 100 No. 1 for a 24th week",
+      "summary": "Billboard announced Dec 14 that All I Want for Christmas Is You holds No. 1 for a 24th total week, leading the earliest all-holiday Hot 100 top 10 in history.",
+      "why": "A 1994 song behaving like a new release every December is the clearest seasonal-content playbook in music.",
+      "angles": [
+        "How Mariah wins every December",
+        "All-holiday top 10, explained",
+        "Christmas songs ranked by streams"
+      ],
+      "sources": [
+        {
+          "name": "AllHipHop",
+          "url": "https://allhiphop.com/news/mariah-carey-earliest-all-holiday-hot-100-top-ten/"
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "category": "Culture",
+      "heat": "Peak",
+      "heatScore": 55,
+      "views": "Virlo Dec 14: 9.5K views/hour for Shana Mendes crowned Miss France 2027",
+      "title": "Shana Mendes crowned Miss France 2027",
+      "summary": "Shana Mendes's Miss France 2027 crowning ranked in Dec 14's global pop-culture topics on TikTok and Instagram.",
+      "why": "Pageant crowning moments travel as short, emotional clips well beyond the home audience.",
+      "angles": [
+        "Crowning moment reaction",
+        "Miss France winners then and now",
+        "Pageant clips that go global"
+      ],
+      "sources": [
+        {
+          "name": "Virlo",
+          "url": "https://virlo.ai/trending/2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "category": "Culture",
+      "heat": "Peak",
+      "heatScore": 50,
+      "views": "Virlo Dec 14: 7.3K views/hour for Dune: Part Three cast appearances and hype",
+      "title": "Dune: Part Three cast hype builds before Dec 18 opening",
+      "summary": "Dune: Part Three cast appearances kept the film in Dec 14's pop-culture list days before its Dec 18 opening opposite Avengers: Doomsday.",
+      "why": "Two franchise giants opening the same day invites head-to-head predictions and presale tracking all week.",
+      "angles": [
+        "Dune vs. Doomsday: pick one",
+        "Cast press-tour best moments",
+        "What Part Three must answer"
+      ],
+      "sources": [
+        {
+          "name": "Virlo",
+          "url": "https://virlo.ai/trending/2026-12-14"
+        },
+        {
+          "name": "Samwise Agency",
+          "url": "https://samwise.agency/newsletters/film-tv-marketing/ftm-newsletter-2026-12-14/"
+        }
+      ]
+    },
+    {
+      "id": "s1",
+      "category": "Sports",
+      "heat": "Peak",
+      "heatScore": 98,
+      "views": "Monday Night Football on ESPN Dec 14; extensive national recap coverage Dec 14, no view count reported in sources",
+      "title": "Jaguars rout Steelers 27-9 on Monday Night Football",
+      "summary": "Jacksonville held Pittsburgh to three field goals in steady rain, improving to 9-4 while knocking the 8-5 Steelers out of first place in the AFC North. Bhayshul Tuten and J.K. Dobbins scored rushing touchdowns, but Trevor Lawrence entered concussion protocol after the game.",
+      "why": "The lone NFL game Dec 14 closed Week 14 and reshaped both AFC division races.",
+      "angles": [
+        "Jaguars can clinch AFC South at Houston",
+        "Steelers one-and-done playoff debate",
+        "Lawrence concussion protocol watch"
+      ],
+      "sources": [
+        {
+          "name": "NBC Sports",
+          "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/monday-night-football-jaguars-beat-up-steelers-27-9"
+        },
+        {
+          "name": "ESPN",
+          "url": "https://www.espn.ph/nfl/story/_/id/50771972/2026-nfl-week-14-pittsburgh-steelers-jacksonville-jaguars"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "category": "Sports",
+      "heat": "Peak",
+      "heatScore": 94,
+      "views": "Top Dec 14 sports headline in SportsWireReport roundup; ESPN postgame video coverage, no view count reported in sources",
+      "title": "Travis Hunter calls DK Metcalf 'sensitive' after MNF scuffle",
+      "summary": "Hunter and Metcalf shoved during the fourth quarter and exchanged words after Jacksonville's win. Hunter, who had a diving interception, told ESPN Metcalf was talking trash and said getting sensitive on the field was up to him.",
+      "why": "A star-vs-star confrontation and quotable postgame interview made this the viral clip from Monday night.",
+      "angles": [
+        "Hunter interception sealed the win",
+        "Metcalf 91 yards in a losing effort",
+        "Trash talk or crossing the line debate"
+      ],
+      "sources": [
+        {
+          "name": "NBC Sports",
+          "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/travis-hunter-and-dk-metcalf-scuffled-during-the-game-exchanged-words-after-the-game"
+        },
+        {
+          "name": "Bleacher Report",
+          "url": "https://bleacherreport.com/articles/25545421-travis-hunter-says-dk-metcalf-was-talking-mad-s-t-after-altercation-video-steelers-jaguars"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "category": "Sports",
+      "heat": "Peak",
+      "heatScore": 92,
+      "views": "Lead NBA recap Dec 14 across AP, Reuters and NBA social coverage; first dueling 40-point opponents this season, no view count reported in sources",
+      "title": "Cedric Coward's 44 outduels Stephen Curry's 40",
+      "summary": "Coward scored a career-high 44 points as Memphis beat Golden State 135-129 on Monday night, eclipsing his previous high by 16. Curry scored 40 with eight 3-pointers and moved into 16th on the NBA career scoring list.",
+      "why": "A second-year player beating Curry in a 40-point duel was the NBA performance of the night.",
+      "angles": [
+        "Coward breakout star turn",
+        "Curry passes DeRozan on scoring list",
+        "Warriors three-game win streak snapped"
+      ],
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/sports/basketball/cedric-cowards-career-high-44-carry-grizzlies-over-warriors--flm-2026-12-15/"
+        },
+        {
+          "name": "USA TODAY",
+          "url": "https://www.usatoday.com/story/sports/nba/warriors/2026/12/15/grizzlies-defeat-warriors-in-cedric-cowards-career-night-44-points/93240309007/"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "category": "Sports",
+      "heat": "Rising",
+      "heatScore": 88,
+      "views": "Buzzer-beater highlighted in Dec 14 NBA night-in-numbers recap; no view count reported in sources",
+      "title": "Julius Randle beats buzzer as Nets stun Pistons 108-106",
+      "summary": "Randle hit a contested turnaround jumper as time expired, finishing with 25 points and 11 rebounds for Brooklyn in Detroit. His winner came seconds after Daniss Jenkins tied the game with a 3-pointer.",
+      "why": "The closest finish of the 11-game NBA slate delivered the night's signature last-second moment.",
+      "angles": [
+        "Randle also hit 1,000th career 3-pointer",
+        "Pistons 20 turnovers cost them",
+        "Nets steal a road win late"
+      ],
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/sports/basketball/nets-julius-randle-scores-25-hits-game-winner-against-pistons--flm-2026-12-15/"
+        },
+        {
+          "name": "New York Post",
+          "url": "https://nypost.com/2026/12/14/sports/julius-randles-last-second-jumper-gives-nets-dramatic-win-over-pistons-to-avoid-collapse/"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "category": "Sports",
+      "heat": "Rising",
+      "heatScore": 86,
+      "views": "Monday Dec 14 NFL Week 14 reaction coverage led by Bills comeback and 49ers clinch; NFL was busiest section with 355 headlines in Dec 14 roundup, no view count reported",
+      "title": "Bills' 17-point comeback and 49ers clinch dominate Monday NFL talk",
+      "summary": "Monday reaction centered on Buffalo overcoming a 17-point deficit to beat Green Bay 40-37 behind five Josh Allen touchdowns, and San Francisco beating the Rams 27-12 to clinch the NFC West as the first team to secure a playoff berth.",
+      "why": "Both results reset the AFC No. 1 seed race and NFC playoff picture heading into Week 15.",
+      "angles": [
+        "Allen passes Jim Kelly in Bills TD passes",
+        "LaFleur 59-yard field goal decision",
+        "49ers first to clinch at 12-1"
+      ],
+      "sources": [
+        {
+          "name": "USA TODAY",
+          "url": "https://www.usatoday.com/story/sports/nfl/columnist/bell/2026/12/14/nfl-week-14-highlights-josh-allen-jayden-daniels/93228366007/"
+        },
+        {
+          "name": "The Chairshot",
+          "url": "https://thechairshot.com/2026/12/chairshot-nfl-news-report-12-14-2026-bills-stun-packers-49ers-clinch-nfc-west-bengals-defeat-chiefs/"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "category": "Sports",
+      "heat": "Rising",
+      "heatScore": 82,
+      "views": "Called biggest upset of Dec 14 NBA night in LaPresse recap; no view count reported in sources",
+      "title": "Mikal Bridges scores 30 as Knicks win in Houston",
+      "summary": "Bridges scored a season-high 30 points with six 3-pointers as New York beat Houston 113-107 on Monday. Kevin Durant scored 27 and Amen Thompson 26 for the short-handed Rockets.",
+      "why": "A Knicks road upset over a Western contender was a marquee result on the 11-game slate.",
+      "angles": [
+        "Bridges season-best night",
+        "Brunson wrist concern context",
+        "Rockets missing Sengun"
+      ],
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/sports/basketball/mikal-bridges-season-best-effort-powers-knicks-win-over-rockets--flm-2026-12-15/"
+        },
+        {
+          "name": "LaPresse",
+          "url": "https://lapresse.us/sports/2026/12/15/nba-knicks-win-in-houston-philadelphia-suffer-another-heavy-defeat/"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "category": "Sports",
+      "heat": "Rising",
+      "heatScore": 80,
+      "views": "Dec 14 Heat-Bulls recap across AP and Reuters; NBA highlight coverage noted triple-double, no view count reported in sources",
+      "title": "Giannis triple-double lifts Heat past Bulls 125-120",
+      "summary": "Giannis Antetokounmpo had 28 points, 14 rebounds and 10 assists for his third triple-double with Miami, and Bam Adebayo scored 30 as the Heat held off Chicago's late rally Monday night.",
+      "why": "Giannis in Miami plus a near blown 24-point lead gave the game star power and drama.",
+      "angles": [
+        "Adebayo dagger 3-pointer late",
+        "Norman Powell season-high 34 for Chicago",
+        "Heat win 14th in 16 games"
+      ],
+      "sources": [
+        {
+          "name": "TSN",
+          "url": "https://www.tsn.ca/nba/article/antetokounmpo-has-triple-double-in-heats-win-over-bulls/"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/sports/basketball/heat-ride-giannis-antetokounmpos-triple-double-win-over-bulls--flm-2026-12-15/"
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "category": "Sports",
+      "heat": "Rising",
+      "heatScore": 78,
+      "views": "Late-night Dec 14 NBA TV window game with national AP/Reuters recap; no view count reported in sources",
+      "title": "Austin Reaves drops 31 and 10 as Lakers win without Luka",
+      "summary": "Reaves had 31 points and 10 assists as Los Angeles beat New Orleans 111-103 on Monday despite Luka Doncic missing a second straight game with a calf issue. The Lakers improved to 19-6.",
+      "why": "Lakers star absence plus Reaves stepping into the lead role is a proven engagement driver.",
+      "angles": [
+        "Reaves as primary creator",
+        "Lakers still no consecutive losses",
+        "Doncic calf absence watch"
+      ],
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/sports/basketball/austin-reaves-pumps-31-lakers-minus-luka-doncic-down-pelicans--flm-2026-12-15/"
+        },
+        {
+          "name": "New York Post",
+          "url": "https://nypost.com/2026/12/15/sports/luka-less-lakers-beat-pelicans-keep-stunning-streak-alive/"
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "category": "Sports",
+      "heat": "Rising",
+      "heatScore": 74,
+      "views": "National championship final Dec 14 on ESPNU; reported attendance 4,468 in Cary, no TV view count reported in sources",
+      "title": "Oregon State wins first College Cup on late Marquez goal",
+      "summary": "Aidan Marquez beat four defenders and scored unassisted with 4:23 remaining as Oregon State beat Marshall 1-0 on Monday night in Cary to win its first NCAA men's soccer national title.",
+      "why": "A first-ever national championship decided by a solo late winner is a clean underdog story.",
+      "angles": [
+        "Marquez 60-yard solo run",
+        "Beavers first final, first title",
+        "Marshall third final heartbreak"
+      ],
+      "sources": [
+        {
+          "name": "NCAA.com",
+          "url": "https://www.ncaa.com/news/soccer-men/article/2026-12-14/oregon-state-wins-2026-ncaa-di-mens-soccer-championship"
+        },
+        {
+          "name": "USA TODAY",
+          "url": "https://www.usatoday.com/story/sports/college/soccer/2026/12/14/college-cup-final-live-updates-score-oregon-state-marshall-mens-soccer--live/93234750007/"
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "category": "Sports",
+      "heat": "Cooling",
+      "heatScore": 70,
+      "views": "Dec 14 coverage by CNN, NBC Sports and AP of Vonn Instagram announcement; no view count reported in sources",
+      "title": "Lindsey Vonn reveals eyelid cancer surgery",
+      "summary": "Vonn said she had basal cell cancer cells removed from under her eyelid after a mole was tested, posting that surgery went well and she is healing. It follows a year of leg surgeries after her 2026 Olympic downhill crash.",
+      "why": "A beloved Olympic star sharing another health setback drew broad mainstream coverage beyond sports.",
+      "angles": [
+        "Get yearly dermatology checks message",
+        "Recovery after ninth leg surgery",
+        "Vonn humor through a tough year"
+      ],
+      "sources": [
+        {
+          "name": "CNN",
+          "url": "https://www.cnn.com/2026/12/14/sport/lindsey-vonn-cancer-surgery-eyelid-intl-scli?cid=external-feeds_iluminar_meta"
+        },
+        {
+          "name": "NBC Sports",
+          "url": "https://www.nbcsports.com/olympics/news/lindsey-vonn-cancer-surgery-eye"
+        }
+      ]
+    },
+    {
+      "id": "v1",
+      "category": "Viral",
+      "heat": "Peak",
+      "heatScore": 98,
+      "views": "658K views/hour on Dec 14, 2026 — Virlo's most-watched TikTok/Instagram topic that day",
+      "title": "Lord of the Rings: The Hunt for Gollum trailer takes over feeds",
+      "summary": "The Hunt for Gollum trailer was the single most-watched topic across TikTok and Instagram on Dec 14, topping Virlo's scan of 54 trending topics.",
+      "why": "A beloved franchise plus a mysterious Gollum hook gives fans endless reaction, theory, and edit material.",
+      "angles": [
+        "React to the trailer's biggest reveal in 30 seconds",
+        "Rank Gollum's best moments before the new film",
+        "Film a before/after fan-theory prediction post"
+      ],
+      "sources": [
+        {
+          "name": "Virlo — What Was Trending on December 14, 2026",
+          "url": "https://virlo.ai/trending/2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "v2",
+      "category": "Viral",
+      "heat": "Rising",
+      "heatScore": 94,
+      "views": "231K views/hour on Dec 14, 2026, status rising in Virlo's TikTok/Instagram scan",
+      "title": "Avengers: Doomsday cast chatter and fan theories surge",
+      "summary": "Avengers: Doomsday casting talk and early fan theories were the No. 2 most-watched social topic on Dec 14 and still rising.",
+      "why": "Every casting rumor spawns theory threads, edits, and duets — speculation is the content.",
+      "angles": [
+        "Post your Doomsday dream-cast lineup",
+        "Break down one fan theory with on-screen receipts",
+        "Duet a casting rumor with your verdict"
+      ],
+      "sources": [
+        {
+          "name": "Virlo — What Was Trending on December 14, 2026",
+          "url": "https://virlo.ai/trending/2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "v3",
+      "category": "Viral",
+      "heat": "Peak",
+      "heatScore": 91,
+      "views": "211K views/hour on Dec 14, 2026 in Virlo's TikTok/Instagram scan",
+      "title": "Taylor Swift Eras Tour birthday hype floods timelines",
+      "summary": "Taylor Swift Eras Tour birthday hype ranked No. 4 among Dec 14's most-watched TikTok and Instagram topics.",
+      "why": "Swifties reliably turn any date on the calendar into a coordinated posting event.",
+      "angles": [
+        "Share your favorite Eras Tour outfit or moment",
+        "Make a birthday tribute edit with your top era",
+        "Rank the eras and invite duets to argue"
+      ],
+      "sources": [
+        {
+          "name": "Virlo — What Was Trending on December 14, 2026",
+          "url": "https://virlo.ai/trending/2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "v4",
+      "category": "Viral",
+      "heat": "Rising",
+      "heatScore": 88,
+      "views": "136K views/hour on Dec 14, 2026, status rising; Virlo's top Memes topic that day",
+      "title": "Kai Cenat MCU crossovers and Doombreak memes",
+      "summary": "Kai Cenat MCU crossover clips and Avengers/Doombreak meme momentum were Dec 14's top meme topic on TikTok and Instagram.",
+      "why": "Streamer clips remixed into Marvel memes travel fast across both fandoms.",
+      "angles": [
+        "Remix a streamer reaction into a Marvel scene",
+        "Caption a Doombreak meme for your niche",
+        "Stitch the clip with your own crossover take"
+      ],
+      "sources": [
+        {
+          "name": "Virlo — What Was Trending on December 14, 2026",
+          "url": "https://virlo.ai/trending/2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "v5",
+      "category": "Viral",
+      "heat": "Peak",
+      "heatScore": 86,
+      "views": "Top video passed 7 million views; about 300 creators posting in the seven days to Dec 14, 2026",
+      "title": "'Panem today, Panem tomorrow, Panem forever' lip-sync",
+      "summary": "Creators solemnly mouth the Hunger Games Capitol motto under captions about a job, class, or family duty they pretend to be loyal to — TrendRundown's No. 1 TikTok trend on Dec 14.",
+      "why": "Deadpan loyalty to something mundane is instantly relatable and easy to copy.",
+      "angles": [
+        "Lip-sync it about your job or shift",
+        "Caption it for your hometown team loyalty",
+        "Do a group version with coworkers or family"
+      ],
+      "sources": [
+        {
+          "name": "TrendRundown — What's trending on TikTok right now",
+          "url": "https://trendrundown.com/x/whats-trending-on-tiktok-right-now"
+        }
+      ]
+    },
+    {
+      "id": "v6",
+      "category": "Viral",
+      "heat": "Rising",
+      "heatScore": 84,
+      "views": "Top example about 13 million views; about 130 creators in the week to Dec 14, 2026, marked rising",
+      "title": "Slow-motion 'I'm With You' Avril Lavigne videos",
+      "summary": "People lip-sync Avril Lavigne's 'I'm With You' with total sincerity in dreamy slow motion while kids, pets, or coworkers move around them.",
+      "why": "Nostalgia plus sincerity in a chaotic setting is a proven emotional hook.",
+      "angles": [
+        "Film it while your pet ignores you completely",
+        "Slow-mo version at work with coworkers passing by",
+        "Duet the original music-video mood with your own"
+      ],
+      "sources": [
+        {
+          "name": "TrendRundown — What's trending on TikTok right now",
+          "url": "https://trendrundown.com/x/whats-trending-on-tiktok-right-now"
+        }
+      ]
+    },
+    {
+      "id": "v7",
+      "category": "Viral",
+      "heat": "Peak",
+      "heatScore": 82,
+      "views": "11.2M plays, counts checked December 14, 2026 on the original @mrbeast TikTok post",
+      "title": "MrBeast lets a random filter invent a person",
+      "summary": "MrBeast pointed a random identity filter at himself and let it invent a person trait by trait, drawing 11.2 million plays by Dec 14.",
+      "why": "Random-filter reveals are short, surprising, and beg viewers to try their own.",
+      "angles": [
+        "Run the same filter and post your invented identity",
+        "React to the wildest trait combination",
+        "Challenge a friend to beat your filter result"
+      ],
+      "sources": [
+        {
+          "name": "Moe Train's Tracks — Viral Videos and Clips",
+          "url": "https://MoeTrainsTracks.com/viral-videos/"
+        }
+      ]
+    },
+    {
+      "id": "v8",
+      "category": "Viral",
+      "heat": "Rising",
+      "heatScore": 80,
+      "views": "Top video near 3 million views; about 185 creators posting, listed new in the week to Dec 14, 2026",
+      "title": "'Losing our baby faces together' photo montages",
+      "summary": "Sentimental montages line up years of photos with a partner, child, or best friend so viewers watch both faces grow up side by side to nostalgic audio.",
+      "why": "Growing-up montages hit the share button — everyone tags the person in theirs.",
+      "angles": [
+        "Make one with your best friend's oldest photos",
+        "Parent-and-kid version from baby photos to now",
+        "Couple version from first photo to latest"
+      ],
+      "sources": [
+        {
+          "name": "TrendRundown — What's trending on TikTok right now",
+          "url": "https://trendrundown.com/x/whats-trending-on-tiktok-right-now"
+        }
+      ]
+    },
+    {
+      "id": "v9",
+      "category": "Viral",
+      "heat": "Peak",
+      "heatScore": 78,
+      "views": "105K views/hour on Dec 14, 2026 in Virlo's TikTok/Instagram scan",
+      "title": "IShowSpeed Asia Tour Part II in Guiyang, China",
+      "summary": "IShowSpeed's Asia Tour Part II stop in Guiyang was among Dec 14's most-watched social topics.",
+      "why": "Speed's tour stops generate chaotic crowd clips that clip accounts spread within hours.",
+      "angles": [
+        "React to the wildest Guiyang crowd moment",
+        "Compare tour stops and rank the energy",
+        "Post a travel-style recap of the clip trail"
+      ],
+      "sources": [
+        {
+          "name": "Virlo — What Was Trending on December 14, 2026",
+          "url": "https://virlo.ai/trending/2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "v10",
+      "category": "Viral",
+      "heat": "Cooling",
+      "heatScore": 74,
+      "views": "60K views/hour on Dec 14, 2026, status fading in Virlo's TikTok/Instagram scan",
+      "title": "Facebook/Instagram outage and reliability talk",
+      "summary": "Talk about a Facebook/Instagram outage and social media reliability was still drawing 60K views an hour on Dec 14, though fading.",
+      "why": "Outages push everyone to other platforms to complain together — instant shared experience.",
+      "angles": [
+        "Post your 'is it down for you too' check-in",
+        "Joke about what you did during the outage",
+        "Share a backup-platform plan for creators"
+      ],
+      "sources": [
+        {
+          "name": "Virlo — What Was Trending on December 14, 2026",
+          "url": "https://virlo.ai/trending/2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "l1",
+      "category": "Texas/Local",
+      "heat": "Peak",
+      "heatScore": 98,
+      "views": "No view count reported; #1 on Hood County Express Texas front page Dec 14, with national Reuters, CNN and USA Today coverage Dec 14",
+      "title": "Supreme Court leaves Texas Ten Commandments classroom law in place",
+      "summary": "The U.S. Supreme Court declined Monday to review challenges to Texas Senate Bill 10, leaving lower-court rulings allowing Ten Commandments displays in public school classrooms in effect.",
+      "why": "It affects every Texas public elementary, middle and high school classroom and keeps a major church-state fight alive for a future case.",
+      "angles": [
+        "What Texas parents should expect in classrooms now",
+        "Why no dissent does not mean the issue is settled",
+        "Incoming AG Nathan Johnson will not defend the law"
+      ],
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/us/us-supreme-court-leaves-rulings-allowing-ten-commandments-public-schools-place-2026-12-14/"
+        },
+        {
+          "name": "CNN",
+          "url": "https://www.cnn.com/2026/12/14/politics/supreme-court-texas-10-commandments?cid=external-feeds_iluminar_meta"
+        },
+        {
+          "name": "Hood County Express",
+          "url": "https://hoodcountyexpress.com/news/news-around-texas-december-14-2026"
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "category": "Texas/Local",
+      "heat": "Peak",
+      "heatScore": 95,
+      "views": "No view count reported; #2 on Hood County Express Texas front page Dec 14, 103 Texas House members signed the letter reported Dec 14",
+      "title": "100-plus Texas lawmakers urge Trump to go Warp Speed on screwworm",
+      "summary": "A bipartisan group of 103 current and incoming Texas House members asked President Donald Trump on Dec 14 to fast-track the sterile fly facility at Moore Air Base as screwworm cases surge, including 42 confirmed in Texas so far in December in Tribune reporting.",
+      "why": "The flesh-eating parasite threatens Texas livestock, rural communities and food supply, with lawmakers warning winter spread could explode in spring.",
+      "angles": [
+        "Ranchers: what to check on livestock and pets now",
+        "Why sterile flies are the eradication tool",
+        "Counties under quarantine and what it means locally"
+      ],
+      "sources": [
+        {
+          "name": "USA Today",
+          "url": "https://www.usatoday.com/story/news/state/texas/2026/12/14/texas-lawmakers-seek-faster-new-world-screwworm-response-from-trump/93212575007/"
+        },
+        {
+          "name": "BTX Today / Texas Tribune",
+          "url": "https://btxtoday.com/texas-lawmakers-screwworm-eradication-december-2026/"
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "category": "Texas/Local",
+      "heat": "Peak",
+      "heatScore": 92,
+      "views": "No view count reported; #1 in Hood County Express Microplex Top 10 and #3 statewide Dec 14, PUCT vote expected Thursday",
+      "title": "Texas weighs shifting more grid costs to data centers",
+      "summary": "Texas utility regulators are expected to vote Thursday on shifting more transmission-line costs to data centers and other large power users, while ERCOT said Dec 14 it will stop processing some transmission projects tied to large loads.",
+      "why": "Who pays for new power lines will shape household bills and whether Texas data-center growth strains the ERCOT grid.",
+      "angles": [
+        "Will your electric bill go up or down",
+        "Data centers pay their own way: the argument",
+        "12 transmission projects affected, Laredo to Panhandle"
+      ],
+      "sources": [
+        {
+          "name": "Hood County Express",
+          "url": "https://hoodcountyexpress.com/news/microplex-news-december-14-2026"
+        },
+        {
+          "name": "The Texas Dispatch",
+          "url": "https://thetexasdispatch.com/ercot-stops-rpg-review-transmission-projects-large-loads-batch-zero/"
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "category": "Texas/Local",
+      "heat": "Peak",
+      "heatScore": 89,
+      "views": "No view count reported; NWS Fort Worth discussion issued Dec 14 and statewide freeze coverage Dec 14 after Sunday storms",
+      "title": "Freeze follows Texas storms, with light snow near the Red River",
+      "summary": "After Sunday severe storms and Houston-area hail, Monday brought chilly highs in the 40s and 50s, a possible dusting near the Red River, and a likely freeze across nearly all of North and Central Texas Monday night.",
+      "why": "Freeze warnings drive pipe, plant and pet protection across Texas, and the swing from hail to hard freeze is highly shareable local weather content.",
+      "angles": [
+        "Protect pipes, plants and pets tonight checklist",
+        "Hail Sunday, freeze Monday: Texas weather whiplash",
+        "City-by-city lows for DFW, Waco and Houston"
+      ],
+      "sources": [
+        {
+          "name": "National Weather Service Fort Worth via Iowa State Mesonet",
+          "url": "https://mesonet.agron.iastate.edu/wx/afos/p.php?pil=AFDFWD&e=202612141058"
+        },
+        {
+          "name": "Global Weather",
+          "url": "https://www.youtube.com/watch?v=8LYFz5m_6mk"
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "category": "Texas/Local",
+      "heat": "Rising",
+      "heatScore": 86,
+      "views": "No view count reported; #4 on Hood County Express Texas front page Dec 14, Texas Tribune reporting Dec 14",
+      "title": "Texas Democrats file intercity rail and transit proposals",
+      "summary": "Ahead of the January session, Democrats filed proposals for Houston-Austin passenger rail, Dallas-Waco-Austin-San Antonio high-speed rail, and letting state highway dollars fund transit, bike lanes and sidewalks.",
+      "why": "It reopens the Texas passenger-rail debate just as incoming leaders gain appointments to the Texas Transportation Commission.",
+      "angles": [
+        "Houston to Austin by train: route and cost questions",
+        "Highway money for buses and bike lanes, explained",
+        "Why a Republican Senate could block it"
+      ],
+      "sources": [
+        {
+          "name": "San Antonio Current / Texas Tribune",
+          "url": "https://www.sacurrent.com/news/texas-news/with-more-power-next-year-texas-democrats-eye-intercity-rail-public-transit/"
+        },
+        {
+          "name": "Hood County Express",
+          "url": "https://hoodcountyexpress.com/news/news-around-texas-december-14-2026"
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "category": "Texas/Local",
+      "heat": "Rising",
+      "heatScore": 83,
+      "views": "No view count reported; covered Dec 14 by San Antonio Current with Inside Climate News and Texas Tribune reporting, 30-day comment period opened",
+      "title": "Draft permits could send treated oilfield wastewater into Pecos watershed",
+      "summary": "Texas regulators released first-of-their-kind draft permits that could allow more than 33 million gallons a day of treated produced water into the Pecos River watershed at full capacity, with public meetings planned in January.",
+      "why": "West Texas oil production, water scarcity and river health collide in a decision Permian Basin communities will feel directly.",
+      "angles": [
+        "33 million gallons a day, explained in plain terms",
+        "How to comment before the January meetings",
+        "What treatment must remove before discharge"
+      ],
+      "sources": [
+        {
+          "name": "San Antonio Current",
+          "url": "https://www.sacurrent.com/news/texas-news/long-awaited-permits-would-allow-discharges-of-treated-oilfield-waste-in-texas-rivers/"
+        }
+      ]
+    },
+    {
+      "id": "l7",
+      "category": "Texas/Local",
+      "heat": "Rising",
+      "heatScore": 80,
+      "views": "No view count reported; #5 on Hood County Express Texas front page Dec 14, final TEA list reported Dec 14",
+      "title": "Texas lists 272 F-rated campuses eligible for student transfers",
+      "summary": "The Texas Education Agency final Public Education Grant list for 2027-28 includes 272 campuses rated F in 2026, down from 317 the prior year, with Austin ISD holding 20 of them.",
+      "why": "Families at listed schools can request transfers, making this actionable news for parents in districts across Texas.",
+      "angles": [
+        "Check if your campus is on the 272 list",
+        "Transfer deadlines families must not miss",
+        "Districts with the most F-rated campuses"
+      ],
+      "sources": [
+        {
+          "name": "FOX 7 Austin",
+          "url": "https://fox7austin.com/news/texas-names-272-f-rated-public-schools-eligible-student-transfers-2027-28"
+        },
+        {
+          "name": "The Texas Dispatch",
+          "url": "https://thetexasdispatch.com/tea-public-education-grant-list-2027-28-272-campuses-austin-isd/"
+        }
+      ]
+    },
+    {
+      "id": "l8",
+      "category": "Texas/Local",
+      "heat": "Rising",
+      "heatScore": 77,
+      "views": "No view count reported; West Texas farewell ceremony held Monday Dec 14, reported Dec 14",
+      "title": "West Texas bids farewell to Midland County Deputy Adolfo Mijares",
+      "summary": "Midland held a final farewell with a private MCSO Honor Guard ceremony Monday, Dec 14, for Midland County Sheriff Deputy Adolfo Mijares, killed Dec 6.",
+      "why": "A fallen West Texas deputy draws strong Permian Basin community attention and law-enforcement support content.",
+      "angles": [
+        "Honor Guard farewell in Midland",
+        "How the community is supporting the family",
+        "Remembering Deputy Mijares service"
+      ],
+      "sources": [
+        {
+          "name": "Spot On Texas / Midland Reporter-Telegram",
+          "url": "https://spotontexas.com/west-texas/5595659/west-texas-bids-farewell-to-deputy.html"
+        }
+      ]
+    },
+    {
+      "id": "l9",
+      "category": "Texas/Local",
+      "heat": "Cooling",
+      "heatScore": 74,
+      "views": "No view count reported; KPRC explainer published Dec 14 citing Feeding Texas and Episcopal Health Foundation tracker",
+      "title": "Texas SNAP enrollment down more than 730,000 since H.R. 1",
+      "summary": "Texas SNAP enrollment fell by more than 730,000 people between July 2025 and October 2026, including nearly 375,000 children, according to Feeding Texas and the Episcopal Health Foundation.",
+      "why": "The drop hits grocery budgets, food banks and county economies statewide, with a tracker letting Texans see local impact.",
+      "angles": [
+        "Look up your county in the SNAP tracker",
+        "Why children account for over half the drop",
+        "Food banks brace for holiday demand"
+      ],
+      "sources": [
+        {
+          "name": "KPRC via Ucook",
+          "url": "https://www.ucook.org/1118402/h-r-1-explained-what-texans-need-to-know-about-changes-to-snap-benefits/"
+        },
+        {
+          "name": "Houston Food Bank",
+          "url": "https://www.houstonfoodbank.org/8th-annual-hunters-for-the-hungry-2/"
+        }
+      ]
+    },
+    {
+      "id": "l10",
+      "category": "Texas/Local",
+      "heat": "Cooling",
+      "heatScore": 71,
+      "views": "No view count reported; KERA reporting published Dec 14 on Denton maker restarting production",
+      "title": "Denton THC drink maker restarts after Texas declines to enforce federal hemp ban",
+      "summary": "Wild Revival in Denton resumed production after a Dec 10 joint memo said Texas agencies will keep enforcing state hemp law rather than the new federal prohibition, after owners had furloughed staff.",
+      "why": "It is a vivid local-business survival story with statewide stakes for Texas hemp shops, jobs and consumers.",
+      "angles": [
+        "Goodbye video one day, sold out the next",
+        "State law vs federal ban: what shops can sell",
+        "Jobs saved in Denton, uncertainty remains"
+      ],
+      "sources": [
+        {
+          "name": "KERA News",
+          "url": "https://d1jetikt66t8x4.cloudfront.net/articles/news/politics/2026/12/14/569036/what-does-the-announcement-that-texas-wont-enforce-the-federal-hemp-ban-mean-for-thc-businesses/"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "category": "Money",
+      "heat": "Peak",
+      "heatScore": 98,
+      "views": "Dec 14 close reported across market recaps: S&P 500 -1.15% to 6,984.58, Dow -1.01%, Nasdaq -1.18%",
+      "title": "Stocks tumble as S&P 500 falls below 7,000",
+      "summary": "Major indexes gave back early gains and closed more than 1% lower on Dec 14, extending steep losses from the prior week amid AI-trade and rate-hike concerns.",
+      "why": "The broad reversal below a closely watched level set the tone for the final full trading week of the year.",
+      "angles": [
+        "What drove the early rally fade",
+        "AI stocks versus the broader market",
+        "Levels traders watch next"
+      ],
+      "sources": [
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-12142026-12377605"
+        },
+        {
+          "name": "Portfolio Terminal",
+          "url": "https://portfolio-terminal.com/markets/stock-market-close/december-14-2026"
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "category": "Money",
+      "heat": "Peak",
+      "heatScore": 95,
+      "views": "Dec 14 close: Nvidia -3.07% to $123.62, reported as lowest since May 2025; semiconductor index -3.07%",
+      "title": "Nvidia hits 19-month low as chip selloff deepens",
+      "summary": "Nvidia fell 3.07% to $123.62 on Dec 14 while Intel, Qualcomm and other chip names also dropped, as export-control scrutiny and AI financing worries persisted.",
+      "why": "Nvidia remains a bellwether for AI spending, so its slide dragged tech and raised questions about the AI trade.",
+      "angles": [
+        "Export licence pressure explained",
+        "Chip index down 3.07%",
+        "Analyst target cuts on Dec 14"
+      ],
+      "sources": [
+        {
+          "name": "06.ai",
+          "url": "https://06.ai/wire/w455/"
+        },
+        {
+          "name": "Insight Brief News",
+          "url": "https://insightbriefnews.com/en/a/nvidia-180-target-five-customers-20261215.html"
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "category": "Money",
+      "heat": "Peak",
+      "heatScore": 93,
+      "views": "Dec 14 after-close report: Oracle revenue +38% to $22.09B, cloud infrastructure +146%",
+      "title": "Oracle beats on cloud surge after the bell",
+      "summary": "Oracle reported fiscal second-quarter revenue up 38% to $22.09 billion and cloud infrastructure revenue up 146% to about $10 billion, beating expectations after the Dec 14 close.",
+      "why": "The beat offered a counterpoint to AI gloom, while negative free cash flow kept delivery and spending questions in focus.",
+      "angles": [
+        "Cloud growth versus cash burn",
+        "$638B backlog in context",
+        "Texas data center completion"
+      ],
+      "sources": [
+        {
+          "name": "WSJ",
+          "url": "https://www.wsj.com/business/earnings/oracle-reports-surging-cloud-growth-completes-texas-data-center-87684998"
+        },
+        {
+          "name": "Morningstar",
+          "url": "https://www.morningstar.com/news/marketwatch/2026121497/oracles-shares-jump-after-earnings-beat-and-new-cloud-deals"
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "category": "Money",
+      "heat": "Rising",
+      "heatScore": 90,
+      "views": "Dec 14 coverage: St. Louis Fed President Musalem said more hikes needed through spring; futures implied about 85% chance of January hike in Saxo recap",
+      "title": "Fed official signals more rate hikes into spring",
+      "summary": "After the Fed raised rates to 4.00%-4.25% the prior week, St. Louis Fed President Alberto Musalem said on Dec 14 that further increases would be needed through next spring.",
+      "why": "Higher-for-longer rates affect mortgages, business borrowing, bank stocks and equity valuations heading into 2027.",
+      "angles": [
+        "What another hike means for borrowers",
+        "Dot plot two versus three hikes",
+        "January meeting odds"
+      ],
+      "sources": [
+        {
+          "name": "Goodman Macro",
+          "url": "https://www.goodman-macro.com/en/articles/20261215-fed/"
+        },
+        {
+          "name": "Saxo",
+          "url": "https://www.home.saxo/en-sg/content/articles/macro/market-quick-take---risk-sentiment-brightens-on-oracle-earnings---15-december-2026-15122026"
+        }
+      ]
+    },
+    {
+      "id": "m5",
+      "category": "Money",
+      "heat": "Peak",
+      "heatScore": 88,
+      "views": "Dec 14: Bitcoin closed about $45,740, down 3.9% in Binance UTC session; Fear and Greed reported at 6",
+      "title": "Bitcoin slides as crypto fear hits extreme",
+      "summary": "Bitcoin fell about 3.9% on Dec 14 to roughly $45,740 and Ether fell more, as risk-off sentiment, liquidations and mixed ETF flows weighed on crypto.",
+      "why": "Crypto amplified the risk-off move in stocks and showed how rate uncertainty was hitting speculative assets.",
+      "angles": [
+        "Extreme fear gauge at 6",
+        "Liquidations and ETF outflows",
+        "Bitcoin versus Nasdaq that day"
+      ],
+      "sources": [
+        {
+          "name": "Motley Fool",
+          "url": "https://www.fool.com/coverage/stock-market-today/2026/12/14/crypto-market-today-dec-14-crypto-slides-as-risk-off-mood-prevails/"
+        },
+        {
+          "name": "Goodman Macro",
+          "url": "https://www.goodman-macro.com/en/articles/20261215-crypto-market/"
+        }
+      ]
+    },
+    {
+      "id": "m6",
+      "category": "Money",
+      "heat": "Rising",
+      "heatScore": 85,
+      "views": "Dec 14: Dollar Index rose 0.40% to 105.93, reported 21-month high; gold futures fell 1.63%",
+      "title": "Dollar hits 21-month high, pressuring gold",
+      "summary": "The dollar rose to a fresh 21-month high on Dec 14 as rate-gap expectations lifted it, while gold fell and oil was little changed near recent lows.",
+      "why": "A stronger dollar tightens financial conditions globally and pressures commodities and multinational earnings.",
+      "angles": [
+        "Why the dollar is surging",
+        "Gold down despite market stress",
+        "Oil near four-month low"
+      ],
+      "sources": [
+        {
+          "name": "Reuters via MWC Radio",
+          "url": "https://cpanel.mwcradio.com/news/articles/2026/dec/14/trading-day-ai-gloom-thickens/1562663/?refer-section=business"
+        },
+        {
+          "name": "VolFlash",
+          "url": "https://volflash.com/e/d298a00c6594ed06"
+        }
+      ]
+    },
+    {
+      "id": "m7",
+      "category": "Money",
+      "heat": "Rising",
+      "heatScore": 82,
+      "views": "Dec 14: banking-stock ETF reported down 11 straight sessions, longest losing streak on record; JPMorgan -2.91% in one recap",
+      "title": "Bank stocks log record 11-day losing streak",
+      "summary": "Bank shares were among the heaviest weights on Dec 14, with JPMorgan Chase falling more than 2% as investors worried high rates could slow the economy and lift loan defaults.",
+      "why": "Banks are a read on credit health, so a record streak signals concern beyond tech.",
+      "angles": [
+        "Rate hikes versus loan losses",
+        "JPMorgan leads banks lower",
+        "Credit cracks to watch"
+      ],
+      "sources": [
+        {
+          "name": "Signal Post News",
+          "url": "https://signalpostnews.com/stock-market-today-december-14-2026-sp500-below-7000"
+        },
+        {
+          "name": "TickerGrove",
+          "url": "https://tickergrove.com/stories/us-stocks-monday-close-sp500-falls-banks-ai-20261214"
+        }
+      ]
+    },
+    {
+      "id": "m8",
+      "category": "Money",
+      "heat": "Rising",
+      "heatScore": 79,
+      "views": "Dec 14: Bristol-Myers Squibb fell more than 8% after disappointing stroke-drug trial results",
+      "title": "Bristol-Myers sinks after stroke drug trial setback",
+      "summary": "Bristol-Myers Squibb shares fell more than 8% on Dec 14 after its experimental blood thinner milvexian, developed with Johnson and Johnson, missed its goal in a late-stage secondary stroke prevention study.",
+      "why": "A major pipeline setback can reset revenue expectations for a large drugmaker.",
+      "angles": [
+        "What milvexian was meant to do",
+        "Partner Johnson and Johnson reaction",
+        "Pipeline risk for pharma"
+      ],
+      "sources": [
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-12142026-12377605"
+        },
+        {
+          "name": "Morningstar",
+          "url": "https://www.morningstar.com/news/dow-jones/202612148729/dow-jones-top-company-headlines-at-7-pm-et-oracle-reports-surging-cloud-growth-completes-texas-data-center-boeing"
+        }
+      ]
+    },
+    {
+      "id": "m9",
+      "category": "Money",
+      "heat": "Rising",
+      "heatScore": 76,
+      "views": "Dec 14: Stellantis fell 8.1% in U.S. trading after announcing North American production cuts",
+      "title": "Stellantis to idle nine North American plants",
+      "summary": "Stellantis shares fell 8.1% on Dec 14 after the Jeep and Ram owner said it would idle nine North American plants in the first quarter to align production with market conditions and cut excess inventory.",
+      "why": "Plant idling points to auto demand, inventory and cost pressure with ripple effects for workers and suppliers.",
+      "angles": [
+        "Inventory glut explained",
+        "Jeep and Ram production cuts",
+        "Auto demand signals"
+      ],
+      "sources": [
+        {
+          "name": "Saxo",
+          "url": "https://www.home.saxo/en-sg/content/articles/macro/market-quick-take---risk-sentiment-brightens-on-oracle-earnings---15-december-2026-15122026"
+        },
+        {
+          "name": "Signal Post News",
+          "url": "https://signalpostnews.com/stock-market-today-december-14-2026-sp500-below-7000"
+        }
+      ]
+    },
+    {
+      "id": "m10",
+      "category": "Money",
+      "heat": "Cooling",
+      "heatScore": 73,
+      "views": "Dec 14 coverage: China November industrial output +4.6% versus 5.0% expected and retail sales +0.5% versus 0.7% expected in Saxo recap",
+      "title": "China data misses as global central banks loom",
+      "summary": "China November industrial output and retail sales missed forecasts in data discussed Dec 14, while investors awaited U.S. producer prices and rate decisions from the ECB, Bank of England and Bank of Japan that week.",
+      "why": "Weak China demand plus three major central bank decisions framed global growth and rate risks beyond the U.S.",
+      "angles": [
+        "China retail weakness",
+        "ECB, BoE and BoJ week ahead",
+        "G20 trade and AI talks"
+      ],
+      "sources": [
+        {
+          "name": "Saxo",
+          "url": "https://www.home.saxo/en-sg/content/articles/macro/market-quick-take---risk-sentiment-brightens-on-oracle-earnings---15-december-2026-15122026"
+        },
+        {
+          "name": "Reuters via MWC Radio",
+          "url": "https://cpanel.mwcradio.com/news/articles/2026/dec/14/trading-day-ai-gloom-thickens/1562663/?refer-section=business"
+        }
+      ]
+    }
   ]
 };
 var TOPICS = DAILY_DATA.topics.map(function(t){ t.dayOffset=-1; return t; });
