@@ -109,6 +109,29 @@
 .wf-next{display:inline-block;margin-top:12px;padding:12px 18px;border-radius:12px;background:linear-gradient(180deg,#a3e635,#65a30d);color:#0d0d10;font-weight:900;text-decoration:none}
 .wf-loaded{display:none;margin-top:10px;padding:10px 12px;border:1px solid #38bdf8;border-radius:10px;background:rgba(56,189,248,.12);color:#e0f2fe;font-size:.95rem}
 @media(max-width:620px){.wf-label{min-width:100%}.wf-step{padding:5px 8px;font-size:.86rem}}
+
+/* Editable topic lists (+ / − customization) */
+.editbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0;padding:12px;border:2px solid #4a4a52;border-radius:14px;background:#141416}
+.editbar .count{font-weight:900;color:#fff;margin-right:auto;font-size:1rem}
+.plusminus{min-width:58px;min-height:54px;border-radius:14px;border:2px solid var(--lime);background:linear-gradient(180deg,#d9f99d,#65a30d);color:#0d0d10;font-size:1.7rem;font-weight:900;cursor:pointer;padding:6px 14px}
+.plusminus.minus{border-color:#f472b6;background:linear-gradient(180deg,#fbcfe8,#be185d);color:#fff}
+.plusminus[aria-pressed="true"]{outline:4px solid #fff;outline-offset:2px}
+.editbtn{min-height:54px;border-radius:14px;border:2px solid var(--baby);background:#1e1e21;color:var(--baby);font-weight:900;cursor:pointer;padding:10px 16px;font-size:1rem}
+.editbtn.danger{border-color:#f472b6;color:#fbcfe8}
+.custom-form{border:2px solid var(--lime);border-radius:14px;padding:16px;margin:12px 0;background:linear-gradient(165deg,#1a1a1e,#0d0d10)}
+.custom-form h3{color:#fff;font-size:1.15rem}
+.custom-form input,.custom-form textarea{margin-bottom:4px}
+.form-error{display:none;margin-top:12px;padding:12px;border:2px solid #f472b6;border-radius:10px;background:rgba(244,114,182,.14);color:#fff;font-weight:800}
+.form-error.show{display:block}
+.tag.yours{background:#365314;color:#d9f99d;border:1px solid var(--lime)}
+.topic.custom{border-color:var(--lime)}
+.topic.removing{outline:3px solid #f472b6;outline-offset:2px}
+.remove-topic{display:block;width:100%;min-height:54px;margin:0 0 12px;border-radius:12px;border:2px solid #f472b6;background:linear-gradient(180deg,#fbcfe8,#be185d);color:#fff;font-size:1.05rem;font-weight:900;cursor:pointer}
+.confirmbar,.undobar{margin:12px 0;padding:14px;border-radius:12px;border:2px solid #f472b6;background:rgba(244,114,182,.13);color:#fff;font-weight:800}
+.undobar{border-color:var(--lime);background:rgba(163,230,53,.13)}
+.confirmbar .editbtn,.undobar .editbtn{margin:10px 8px 0 0}
+.readonly-note{margin:12px 0;padding:12px;border:1px dashed #4a4a52;border-radius:12px;color:var(--muted);font-weight:700}
+@media(max-width:560px){.editbar .count{flex-basis:100%}.plusminus{flex:1}.editbtn{flex:1}}
 </style>
 </head>
 <body>
@@ -192,6 +215,7 @@
     <details><summary>What do I actually get every day?</summary><p>A fresh library of a Top 10 for EACH category — politics, culture, sports, viral, your local area, and money — plus yesterday's overall Top 10 — each with a one-line summary, why it is blowing up, a heat reading (Rising, Peak, or Cooling), and suggested angles to post about it.</p></details>
     <details><summary>Is this other people's content?</summary><p>No. Content Finder sells research and timing, not anybody else's posts or clips. You get the topic and the angle — the words, the video, and the take are yours. That keeps your channel original and out of trouble.</p></details>
     <details><summary>How do I use a topic?</summary><p>Pick your category tab, tap “Make it mine,” and you get a caption starter plus a short video outline. Edit them into your voice, film it in Video Creator, and send it everywhere with Multi-Poster.</p></details>
+    <details><summary>Can I customize a topic list?</summary><p>Yes. Open any category tab and tap + to add your own topic, or − to remove topics you do not want. Your changes save on this device. Yesterday stays read-only as the overall record, and Reset brings back the ManBot Top 10 for that category.</p></details>
     <details><summary>What does Rising / Peak / Cooling mean?</summary><p>Rising means the topic is gaining steam — post now and ride it up. Peak means everybody is talking about it today — post fast or the moment passes. Cooling means interest is fading — only post if you have a fresh angle nobody else used.</p></details>
   </div>
 
@@ -1740,6 +1764,75 @@ var TABS = ["Yesterday"].concat(CATEGORIES);
 var activeTab = "Yesterday";
 var favorites = []; // topic ids
 
+/* Editable lists: removals are for today's daily library; your own topics persist on this device. */
+var CUSTOM_KEY = "manbot_cf_custom_v1";
+var customState = {date:DAILY_DATA.date, removed:{}, custom:{}};
+var removeMode = false;
+var showCustomForm = false;
+var editingCustomId = null;
+var pendingRemoveId = null;
+var pendingReset = false;
+var lastUndo = null;
+var customFormError = "";
+var customDraft = {title:"", note:"", link:""};
+function emptyCategoryMap(){ var o={}; CATEGORIES.forEach(function(c){ o[c]=[]; }); return o; }
+function loadCustomState(){
+  var fresh={date:DAILY_DATA.date, removed:emptyCategoryMap(), custom:emptyCategoryMap()};
+  try{
+    var raw=localStorage.getItem(CUSTOM_KEY);
+    if(!raw) return fresh;
+    var data=JSON.parse(raw);
+    if(!data || typeof data!=="object") throw new Error("saved topic list is damaged");
+    CATEGORIES.forEach(function(c){
+      if(data.custom && Array.isArray(data.custom[c])){
+        fresh.custom[c]=data.custom[c].filter(function(t){ return t && t.id && t.title; }).map(function(t){
+          return {id:String(t.id), title:String(t.title), note:String(t.note||""), link:String(t.link||"")};
+        });
+      }
+      /* Yesterday's removals should not hide a new day's topics. */
+      if(data.date===DAILY_DATA.date && data.removed && Array.isArray(data.removed[c])){
+        fresh.removed[c]=data.removed[c].map(String);
+      }
+    });
+    return fresh;
+  }catch(e){
+    setTimeout(function(){ toast("⚠️ Your saved topic changes could not be loaded: "+e.message); },0);
+    return fresh;
+  }
+}
+customState = loadCustomState();
+function saveCustomState(){
+  try{
+    customState.date=DAILY_DATA.date;
+    localStorage.setItem(CUSTOM_KEY, JSON.stringify(customState));
+    return true;
+  }catch(e){
+    toast("⚠️ Could not save on this device: "+e.message);
+    var n=$("resultNote"); if(n) n.textContent="⚠️ Could not save your topic change on this device: "+e.message;
+    return false;
+  }
+}
+function customTopicsFor(cat){
+  return (customState.custom[cat]||[]).map(function(t){
+    return {
+      id:t.id, custom:true, category:cat, title:t.title,
+      summary:t.note || "Your own topic, added by you.",
+      why:"You added this one — post it your way, in your voice.",
+      angles:["Say why this matters to you","Ask your audience what they think","Tell the story only you can tell"],
+      heat:"Rising", heatScore:50, dayOffset:-1,
+      sources:t.link ? [{name:"Your link", url:t.link}] : []
+    };
+  });
+}
+function allTopics(){
+  var out=TOPICS.slice();
+  CATEGORIES.forEach(function(c){ out=out.concat(customTopicsFor(c)); });
+  return out;
+}
+function isCustomized(cat){
+  return !!((customState.removed[cat]||[]).length || (customState.custom[cat]||[]).length);
+}
+
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function dateFor(offset){
@@ -1749,7 +1842,8 @@ function fmtDate(d){
   return d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
 }
 function topicById(id){
-  for (var i=0;i<TOPICS.length;i++){ if (TOPICS[i].id===id) return TOPICS[i]; }
+  var all=allTopics();
+  for (var i=0;i<all.length;i++){ if (all[i].id===id) return all[i]; }
   return null;
 }
 var toastTimer = null;
@@ -1769,6 +1863,8 @@ function renderTabs(){
   $("tabBar").querySelectorAll(".tab").forEach(function(b){
     b.addEventListener("click", function(){
       activeTab = b.getAttribute("data-tab");
+      removeMode=false; showCustomForm=false; editingCustomId=null;
+      pendingRemoveId=null; pendingReset=false; customFormError="";
       renderTabs(); renderTab();
     });
   });
@@ -1780,37 +1876,145 @@ function cardHtml(t, rank){
   var sources = (t.sources || []).filter(function(s){ return s && s.url; }).map(function(s){
     return '<div class="src">📰 Source: <a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name || s.url) + "</a></div>";
   }).join("");
-  return '<div class="topic"><details>'
+  var editable = activeTab!=="Yesterday";
+  var html = '<div class="topic' + (t.custom ? " custom" : "") + (removeMode && editable ? " removing" : "") + '">';
+  if(removeMode && editable && pendingRemoveId!==t.id){
+    html += '<button type="button" class="remove-topic" data-remove-topic="' + esc(t.id) + '" aria-label="Remove ' + esc(t.title) + '">− Remove this topic</button>';
+  }
+  if(pendingRemoveId===t.id){
+    html += '<div class="confirmbar" role="alert">Remove “' + esc(t.title) + '” from ' + esc(displayCat(activeTab)) + '?'
+      + '<div><button type="button" class="editbtn danger" data-confirm-remove="' + esc(t.id) + '">Yes, remove it</button>'
+      + '<button type="button" class="editbtn" data-cancel-remove="1">Keep it</button></div></div>';
+  }
+  html += '<details>'
     + '<summary>'
     + (rank ? '<span class="rank">#' + rank + '</span>' : '')
     + '<span class="tag cat">' + esc(displayCat(t.category)) + '</span> '
-    + '<span class="tag ' + t.heat.toLowerCase() + '">' + esc(t.heat) + "</span>"
+    + (t.custom ? '<span class="tag yours">✏️ Yours</span>' : '<span class="tag ' + t.heat.toLowerCase() + '">' + esc(t.heat) + "</span>")
     + "<h3>" + esc(t.title) + "</h3>"
     + "</summary>"
     + (t.views ? '<p class="views">👁 ' + esc(t.views) + "</p>" : "")
     + "<p>" + esc(t.summary) + "</p>"
     + "<p><strong>Why it's blowing up:</strong> " + esc(t.why) + "</p>"
     + "<p><strong>Post angles:</strong></p><ul>" + angles + "</ul>"
-    + '<div class="heatbar"><div class="heatfill" style="width:' + t.heatScore + '%"></div></div>'
-    + '<div class="heatlabel">Heat ' + t.heatScore + "/100 · " + esc(t.heat) + "</div>"
-    + '<button type="button" class="purplebtn" data-make="' + t.id + '">✍️ Make it mine</button>'
-    + '<button type="button" class="limebtn" data-fav="' + t.id + '">' + (isFav ? "⭐ Saved" : "☆ Save") + "</button>"
-    + "</details>"
-    + sources
-    + "</div>";
+    + (t.custom ? '<div class="heatlabel">✏️ Added by you · saved on this device</div>'
+      : '<div class="heatbar"><div class="heatfill" style="width:' + t.heatScore + '%"></div></div>'
+        + '<div class="heatlabel">Heat ' + t.heatScore + "/100 · " + esc(t.heat) + "</div>")
+    + '<button type="button" class="purplebtn" data-make="' + esc(t.id) + '">✍️ Make it mine</button>'
+    + '<button type="button" class="limebtn" data-fav="' + esc(t.id) + '">' + (isFav ? "⭐ Saved" : "☆ Save") + "</button>";
+  if(t.custom && editable){
+    html += '<button type="button" class="ghostbtn" data-edit-custom="' + esc(t.id) + '">✏️ Edit yours</button>'
+      + '<button type="button" class="ghostbtn" data-remove-topic="' + esc(t.id) + '">− Delete yours</button>';
+  }
+  html += "</details>" + sources + "</div>";
+  return html;
 }
 
 function bindCards(scope){
   scope.querySelectorAll("[data-make]").forEach(function(b){ b.addEventListener("click", function(){ makeMine(b.getAttribute("data-make")); }); });
   scope.querySelectorAll("[data-fav]").forEach(function(b){ b.addEventListener("click", function(){ toggleFav(b.getAttribute("data-fav")); }); });
+  scope.querySelectorAll("[data-remove-topic]").forEach(function(b){ b.addEventListener("click", function(){
+    pendingRemoveId=b.getAttribute("data-remove-topic"); renderTab();
+  }); });
+  scope.querySelectorAll("[data-confirm-remove]").forEach(function(b){ b.addEventListener("click", function(){
+    removeTopic(b.getAttribute("data-confirm-remove"));
+  }); });
+  scope.querySelectorAll("[data-cancel-remove]").forEach(function(b){ b.addEventListener("click", function(){
+    pendingRemoveId=null; renderTab();
+  }); });
+  scope.querySelectorAll("[data-edit-custom]").forEach(function(b){ b.addEventListener("click", function(){
+    startEditCustom(b.getAttribute("data-edit-custom"));
+  }); });
 }
+function removeTopic(id){
+  var t=topicById(id); if(!t || activeTab==="Yesterday") return;
+  if(t.custom){
+    var list=customState.custom[activeTab]||[];
+    var idx=-1; for(var i=0;i<list.length;i++){ if(list[i].id===id) idx=i; }
+    if(idx<0) return;
+    lastUndo={type:"custom", cat:activeTab, topic:list[idx], index:idx, title:t.title};
+    list.splice(idx,1);
+  }else{
+    if(customState.removed[activeTab].indexOf(id)===-1) customState.removed[activeTab].push(id);
+    lastUndo={type:"base", cat:activeTab, id:id, title:t.title};
+  }
+  pendingRemoveId=null;
+  if(!saveCustomState()){ /* keep visible change, error already shown */ }
+  renderTab(); renderFavs();
+  toast("Removed “"+t.title+"”. Undo is at the top of the list.");
+}
+function undoLast(){
+  if(!lastUndo) return;
+  var u=lastUndo; lastUndo=null;
+  if(u.type==="base"){
+    customState.removed[u.cat]=(customState.removed[u.cat]||[]).filter(function(id){ return id!==u.id; });
+  }else if(u.type==="custom"){
+    var list=customState.custom[u.cat]||[];
+    list.splice(Math.min(u.index,list.length),0,u.topic);
+    customState.custom[u.cat]=list;
+  }else if(u.type==="reset"){
+    customState.removed[u.cat]=u.removed.slice();
+    customState.custom[u.cat]=u.custom.slice();
+  }
+  activeTab=u.cat; pendingRemoveId=null; pendingReset=false;
+  saveCustomState(); renderTabs(); renderTab(); renderFavs();
+  toast("↩️ Undone — your list is back how it was.");
+}
+function startEditCustom(id){
+  var list=customState.custom[activeTab]||[];
+  for(var i=0;i<list.length;i++){
+    if(list[i].id===id){
+      editingCustomId=id; showCustomForm=true; removeMode=false; pendingRemoveId=null;
+      customDraft={title:list[i].title, note:list[i].note||"", link:list[i].link||""};
+      customFormError=""; renderTab();
+      var el=$("customTitle"); if(el){ el.focus(); el.scrollIntoView({behavior:"smooth",block:"center"}); }
+      return;
+    }
+  }
+  toast("⚠️ That custom topic could not be found.");
+}
+function normalizeLink(link){
+  link=String(link||"").trim();
+  if(!link) return "";
+  if(/^https?:\/\//i.test(link)) return link;
+  if(/^[a-z0-9.-]+\.[a-z]{2,}(\/\S*)?$/i.test(link)) return "https://"+link;
+  return null;
+}
+function submitCustomForm(ev){
+  ev.preventDefault();
+  var title=$("customTitle").value.trim();
+  var note=$("customNote").value.trim();
+  var rawLink=$("customLink").value.trim();
+  customDraft={title:title, note:note, link:rawLink};
+  var link=normalizeLink(rawLink);
+  if(!title){ customFormError="⚠️ Give your topic a title first — that field is empty."; renderTab(); return; }
+  if(link===null){ customFormError="⚠️ That link does not look like a web address. Use something like example.com/story, or leave it blank."; renderTab(); return; }
+  if(editingCustomId){
+    var list=customState.custom[activeTab]||[], found=false;
+    for(var i=0;i<list.length;i++){
+      if(list[i].id===editingCustomId){ list[i]={id:editingCustomId,title:title,note:note,link:link}; found=true; }
+    }
+    if(!found){ customFormError="⚠️ That custom topic could not be found, so nothing was changed."; renderTab(); return; }
+    toast("✏️ Your topic was updated.");
+  }else{
+    var id="custom-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);
+    customState.custom[activeTab].unshift({id:id,title:title,note:note,link:link});
+    toast("➕ Added your topic to "+displayCat(activeTab)+".");
+  }
+  editingCustomId=null; showCustomForm=false; customFormError="";
+  customDraft={title:"",note:"",link:""};
+  saveCustomState(); renderTab(); renderFavs();
+}
+
 function tabTopics(){
   if (activeTab === "Yesterday"){
     return DAILY_DATA.top10.map(function(id){ return topicById(id); }).filter(Boolean);
   }
-  return TOPICS.filter(function(t){ return t.category === activeTab; })
+  var removed=customState.removed[activeTab]||[];
+  var base=TOPICS.filter(function(t){ return t.category === activeTab && removed.indexOf(t.id)===-1; })
     .sort(function(a,b){ return b.heatScore - a.heatScore; })
     .slice(0,10);
+  return customTopicsFor(activeTab).concat(base);
 }
 function renderTab(){
   $("top10Note").textContent = "📅 " + DAILY_DATA.label + " — " + DAILY_DATA.rankingNote + " Source links on every card so you can grab the pertinent info.";
@@ -1821,31 +2025,105 @@ function renderTab(){
     ? '<div class="stale">⚠️ Library updating — showing ' + esc(DAILY_DATA.label) + '.</div>' : "";
   var all = tabTopics();
   var shown = all;
+  var customCount = activeTab==="Yesterday" ? 0 : (customState.custom[activeTab]||[]).length;
+  var baseCount = all.length-customCount;
   var heading = activeTab==="Yesterday"
     ? "🔥 Yesterday's Top 10 — " + DAILY_DATA.label
-    : "🏆 Top " + Math.min(10,all.length) + " in " + displayCat(activeTab) + " — " + DAILY_DATA.label;
+    : (isCustomized(activeTab) ? "✏️ Your " : "🏆 Top 10 in ") + displayCat(activeTab) + (isCustomized(activeTab) ? " list" : "") + " — " + DAILY_DATA.label;
   var html = '<div class="datehead">' + esc(heading) + "</div>";
-  if(activeTab!=="Yesterday" && all.length<10)
-    html += '<p class="hint">Showing ' + all.length + " sourced " + esc(displayCat(activeTab)) + " topics in this daily library — the daily library fills toward a full Top 10 per category.</p>";
+  if(activeTab==="Yesterday"){
+    html += '<div class="readonly-note">🔒 Yesterday is the overall record, so it stays read-only. Open Politics, Culture, Sports, Viral, Local, or Money to add (+) or remove (−) topics.</div>';
+  }else{
+    html += '<div class="editbar" aria-label="Customize ' + esc(displayCat(activeTab)) + ' topics">'
+      + '<span class="count">' + all.length + ' topic' + (all.length===1?"":"s") + ' · ' + baseCount + ' ManBot · ' + customCount + ' yours</span>'
+      + '<button type="button" class="plusminus" id="addTopicBtn" aria-label="Add your own ' + esc(displayCat(activeTab)) + ' topic" aria-expanded="' + showCustomForm + '">+</button>'
+      + '<button type="button" class="plusminus minus" id="removeModeBtn" aria-label="Remove ' + esc(displayCat(activeTab)) + ' topics" aria-pressed="' + removeMode + '">−</button>'
+      + (isCustomized(activeTab) ? '<button type="button" class="editbtn" id="resetListBtn">↩ Reset to ManBot Top 10</button>' : '')
+      + '</div>';
+    if(removeMode) html += '<p class="hint"><strong>− Remove mode is on.</strong> Tap “Remove this topic” on any card. You will confirm first, and Undo will appear after.</p>';
+    if(pendingReset){
+      html += '<div class="confirmbar" role="alert">Reset ' + esc(displayCat(activeTab)) + ' to the ManBot Top 10? This brings back removed topics and deletes your custom topics in this category.'
+        + '<div><button type="button" class="editbtn danger" id="confirmResetBtn">Yes, reset it</button>'
+        + '<button type="button" class="editbtn" id="cancelResetBtn">Keep my list</button></div></div>';
+    }
+    if(showCustomForm){
+      html += '<form class="custom-form" id="customTopicForm" novalidate>'
+        + '<h3>' + (editingCustomId ? "✏️ Edit your topic" : "➕ Add your own " + esc(displayCat(activeTab)) + " topic") + '</h3>'
+        + '<label for="customTitle">Topic title *</label>'
+        + '<input type="text" id="customTitle" maxlength="180" placeholder="What should you post about?" value="' + esc(customDraft.title) + '">'
+        + '<label for="customNote">Your note / angle (optional)</label>'
+        + '<textarea id="customNote" rows="3" maxlength="600" placeholder="Why it matters, your take, or the story you want to tell…">' + esc(customDraft.note) + '</textarea>'
+        + '<label for="customLink">Link (optional)</label>'
+        + '<input type="text" id="customLink" inputmode="url" placeholder="example.com/story" value="' + esc(customDraft.link) + '">'
+        + '<div class="form-error' + (customFormError ? " show" : "") + '" role="alert">' + esc(customFormError) + '</div>'
+        + '<button type="submit" class="limebtn" style="min-height:54px">' + (editingCustomId ? "Save my topic" : "+ Add to " + esc(displayCat(activeTab))) + '</button>'
+        + '<button type="button" class="ghostbtn" id="cancelCustomBtn" style="min-height:54px">Cancel</button>'
+        + '<p class="hint" style="margin-top:10px">Saved on this device only. It stays here when you reload.</p></form>';
+    }
+  }
+  if(lastUndo && lastUndo.cat===activeTab){
+    html += '<div class="undobar" role="status">Removed “' + esc(lastUndo.title || (displayCat(activeTab)+" customizations")) + '”.'
+      + '<div><button type="button" class="editbtn" id="undoRemoveBtn">↩ Undo</button>'
+      + '<button type="button" class="editbtn" id="dismissUndoBtn">Dismiss</button></div></div>';
+  }
+  if(activeTab!=="Yesterday" && all.length===0)
+    html += '<div class="empty">No topics left in ' + esc(displayCat(activeTab)) + '. Tap + to add your own, or Reset to bring back the ManBot Top 10.</div>';
 
   if(activeTab==="Texas/Local"){
     var place=null; try{ place=JSON.parse(localStorage.getItem("manbot_local_place")||"null"); }catch(e){}
     html += '<div class="authbox" style="margin:10px 0"><p><strong>📍 Your local Top 10.</strong> ';
     if(place && place.city){
       html += 'Showing the daily local library (currently Texas-based) for <strong>'+esc(place.city)+(place.state?", "+esc(place.state):"")+'</strong>. ';
-      if(place.state && !/texas|tx/i.test(place.state)) html += 'Honest note: our daily local library is Texas-based right now, so the 10 topics below are Texas topics — use your city links for home. ';
+      if(place.state && !/texas|tx/i.test(place.state)) html += 'Honest note: our daily local library is Texas-based right now, so the ManBot topics below are Texas topics — use your city links for home. ';
       var q1=encodeURIComponent(place.city+" "+(place.state||"")+" news");
       var q2=encodeURIComponent(place.city+" "+(place.state||"")+" trending");
       html += '</p><p>📰 <a href="https://news.google.com/search?q='+q1+'" target="_blank" rel="noopener">Google News search: '+esc(place.city)+' news</a> · 🔥 <a href="https://news.google.com/search?q='+q2+'" target="_blank" rel="noopener">'+esc(place.city)+' trending search</a> <em>(search links, not curated topics)</em></p>';
     } else {
-      html += 'Tap below and we will save your city/state on this device and add your city news links. The 10 topics below are today\'s Texas-based local library.</p>';
+      html += 'Tap below and we will save your city/state on this device and add your city news links. The ManBot topics below are today\'s Texas-based local library.</p>';
     }
     html += '<button type="button" class="limebtn" id="useLocBtn">📍 Use my location</button> <span class="hint" id="localNote" role="status"></span></div>';
   }
   html += '<div class="cards">' + shown.map(function(tp){ return cardHtml(tp, all.indexOf(tp)+1); }).join("") + "</div>";
   $("tabPanel").innerHTML = html;
-  $("resultNote").textContent = shown.length + " of " + all.length + " topics in the " + displayCat(activeTab) + " tab. Tap a title to expand; sources stay visible.";
+  $("resultNote").textContent = activeTab==="Yesterday"
+    ? shown.length + " topics in Yesterday. Tap a title to expand; sources stay visible."
+    : shown.length + " topics in " + displayCat(activeTab) + " (" + baseCount + " ManBot + " + customCount + " yours). Tap + to add yours or − to remove topics.";
   bindCards($("tabPanel"));
+  var addBtn=$("addTopicBtn");
+  if(addBtn) addBtn.addEventListener("click", function(){
+    showCustomForm=!showCustomForm; removeMode=false; pendingRemoveId=null;
+    if(!showCustomForm){ editingCustomId=null; customDraft={title:"",note:"",link:""}; customFormError=""; }
+    renderTab();
+    var el=$("customTitle"); if(el) el.focus();
+  });
+  var remBtn=$("removeModeBtn");
+  if(remBtn) remBtn.addEventListener("click", function(){
+    removeMode=!removeMode; showCustomForm=false; editingCustomId=null; pendingRemoveId=null;
+    renderTab();
+  });
+  var resetBtn=$("resetListBtn");
+  if(resetBtn) resetBtn.addEventListener("click", function(){ pendingReset=true; renderTab(); });
+  var confirmReset=$("confirmResetBtn");
+  if(confirmReset) confirmReset.addEventListener("click", function(){
+    lastUndo={type:"reset", cat:activeTab, removed:(customState.removed[activeTab]||[]).slice(),
+      custom:(customState.custom[activeTab]||[]).slice(), title:displayCat(activeTab)+" customizations"};
+    customState.removed[activeTab]=[]; customState.custom[activeTab]=[];
+    pendingReset=false; removeMode=false; showCustomForm=false; editingCustomId=null; pendingRemoveId=null;
+    saveCustomState(); renderTab(); renderFavs();
+    toast("↩ Reset to the ManBot Top 10. Undo is at the top of the list.");
+  });
+  var cancelReset=$("cancelResetBtn");
+  if(cancelReset) cancelReset.addEventListener("click", function(){ pendingReset=false; renderTab(); });
+  var form=$("customTopicForm");
+  if(form) form.addEventListener("submit", submitCustomForm);
+  var cancelCustom=$("cancelCustomBtn");
+  if(cancelCustom) cancelCustom.addEventListener("click", function(){
+    showCustomForm=false; editingCustomId=null; customDraft={title:"",note:"",link:""}; customFormError=""; renderTab();
+  });
+  var undoBtn=$("undoRemoveBtn");
+  if(undoBtn) undoBtn.addEventListener("click", undoLast);
+  var dismissUndo=$("dismissUndoBtn");
+  if(dismissUndo) dismissUndo.addEventListener("click", function(){ lastUndo=null; renderTab(); });
   var lb=$("useLocBtn");
   if(lb) lb.addEventListener("click", function(){
     var note=$("localNote");
@@ -1899,7 +2177,7 @@ function renderFavs(){
   favorites.forEach(function(id){
     var t = topicById(id); if (!t) return;
     html += '<div class="favrow"><div><div class="who">⭐ ' + esc(t.title) + '</div>'
-      + '<div class="what">' + esc(t.category) + " · Heat " + t.heatScore + "/100 · " + esc(t.heat)
+      + '<div class="what">' + esc(displayCat(t.category)) + (t.custom ? " · ✏️ Yours" : " · Heat " + t.heatScore + "/100 · " + esc(t.heat))
       + " · " + esc(fmtDate(dateFor(t.dayOffset))) + "</div></div>"
       + '<button type="button" class="ghostbtn" data-unfav="' + t.id + '">Remove</button></div>';
   });
